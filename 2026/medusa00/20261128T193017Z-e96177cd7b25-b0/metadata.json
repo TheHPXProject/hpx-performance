@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "e96177cd7b25893f4a2d493a6407ddc3d1d337e3",
+    "parents": [
+      "2134e35ee71e8ce34376d31ac25abe20ea1fdcb0",
+      "2ef279d800ba8a121dac58dc2d6e640c365a2840"
+    ],
+    "subject": "Merge pull request #8284 from shivansh023023/fix/split-future-shared-future-move",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-11-28T13:30:17-06:00",
+    "committer_date": "2026-11-28T13:30:17-06:00",
+    "pull_request": 8284,
+    "first_parent_count": 14497
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-11-29T21:25:45Z",
+    "finished": "2026-11-29T21:57:55Z",
+    "recorded": "2026-11-29T21:57:55+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON"
+    ]
+  }
+}
