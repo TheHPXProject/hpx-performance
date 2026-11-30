@@ -163,6 +163,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+|  | [df1ca8975e50](2026/medusa00/20261129T145747Z-df1ca8975e50-b0/README.md) | [#8283](https://github.com/TheHPXProject/hpx/pull/8283) | hpx::is_heap (seq) | -17% |
 |  | [66bea294e344](2026/medusa00/20261129T145732Z-66bea294e344-b0/README.md) | [#8279](https://github.com/TheHPXProject/hpx/pull/8279) | hpx::is_heap (seq) | +20% |
 |  | [2134e35ee71e](2026/medusa00/20261128T192847Z-2134e35ee71e-b0/README.md) | [#8282](https://github.com/TheHPXProject/hpx/pull/8282) | hpx::is_heap (seq) | -17% |
 |  | [b903e57080a2](2026/medusa00/20261128T191610Z-b903e57080a2-b0/README.md) | [#8276](https://github.com/TheHPXProject/hpx/pull/8276) | hpx::is_heap (seq) | +20% |
@@ -387,6 +388,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+|  | [df1ca8975e50](2026/medusa00/20261129T145747Z-df1ca8975e50-b0/README.md) | [#8283](https://github.com/TheHPXProject/hpx/pull/8283) | hpx::nth_element, size: 100000, step: 5000 (par) | +8% |
 |  | [66bea294e344](2026/medusa00/20261129T145732Z-66bea294e344-b0/README.md) | [#8279](https://github.com/TheHPXProject/hpx/pull/8279) | hpx::nth_element, size: 100000, step: 5000 (par) | +8% |
 |  | [a894eb97ad9a](2026/medusa00/20261129T024625Z-a894eb97ad9a-b0/README.md) | [#8285](https://github.com/TheHPXProject/hpx/pull/8285) | hpx::nth_element, size: 100000, step: 5000 (par) | -19% |
 |  | [a68d44f1c7eb](2026/medusa00/20261129T000904Z-a68d44f1c7eb-b0/README.md) | [#8280](https://github.com/TheHPXProject/hpx/pull/8280) | hpx::nth_element, size: 100000, step: 5000 (par) | +5% |
@@ -521,6 +523,8 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+|  | [df1ca8975e50](2026/medusa00/20261129T145747Z-df1ca8975e50-b0/README.md) | [#8283](https://github.com/TheHPXProject/hpx/pull/8283) | hpx::partial_sort, size: 1000, step: 1 (seq) | +12% |
+|  |  |  | hpx::partial_sort, size: 100000 (seq) | -16% |
 |  | [66bea294e344](2026/medusa00/20261129T145732Z-66bea294e344-b0/README.md) | [#8279](https://github.com/TheHPXProject/hpx/pull/8279) | hpx::partial_sort, size: 1000, step: 1 (seq) | -5% |
 |  |  |  | hpx::partial_sort, size: 100000 (seq) | +11% |
 |  | [a894eb97ad9a](2026/medusa00/20261129T024625Z-a894eb97ad9a-b0/README.md) | [#8285](https://github.com/TheHPXProject/hpx/pull/8285) | hpx::partial_sort, size: 100000 (seq) | +25% |
@@ -854,6 +858,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+|  | [df1ca8975e50](2026/medusa00/20261129T145747Z-df1ca8975e50-b0/README.md) | [#8283](https://github.com/TheHPXProject/hpx/pull/8283) | hpx::partial_sort, size: 100000, step: 1000 (par) | +10% |
 |  | [66bea294e344](2026/medusa00/20261129T145732Z-66bea294e344-b0/README.md) | [#8279](https://github.com/TheHPXProject/hpx/pull/8279) | hpx::partial_sort, size: 100000, step: 1000 (par) | -20% |
 |  | [a894eb97ad9a](2026/medusa00/20261129T024625Z-a894eb97ad9a-b0/README.md) | [#8285](https://github.com/TheHPXProject/hpx/pull/8285) | hpx::partial_sort, size: 100000, step: 1000 (par) | +17% |
 |  | [8b1184dfe018](2026/medusa00/20261129T023107Z-8b1184dfe018-b0/README.md) |  | hpx::partial_sort, size: 100000, step: 1000 (par) | +5% |
@@ -1259,6 +1264,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+|  | [df1ca8975e50](2026/medusa00/20261129T145747Z-df1ca8975e50-b0/README.md) | [#8283](https://github.com/TheHPXProject/hpx/pull/8283) | scheduler throughput - spawnself (parallel_executor) | +7% |
 |  | [66bea294e344](2026/medusa00/20261129T145732Z-66bea294e344-b0/README.md) | [#8279](https://github.com/TheHPXProject/hpx/pull/8279) | scheduler throughput - spawnself (parallel_executor) | -6% |
 |  | [8b1184dfe018](2026/medusa00/20261129T023107Z-8b1184dfe018-b0/README.md) |  | scheduler throughput - spawnself (parallel_executor) | +8% |
 |  | [a68d44f1c7eb](2026/medusa00/20261129T000904Z-a68d44f1c7eb-b0/README.md) | [#8280](https://github.com/TheHPXProject/hpx/pull/8280) | scheduler throughput - spawnself (parallel_executor) | -7% |
