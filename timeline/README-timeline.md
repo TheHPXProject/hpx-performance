@@ -875,6 +875,8 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+|  | [4fe4679dd448](../2026/medusa00/20261130T010105Z-4fe4679dd448-b0/README.md) | [#8304](https://github.com/TheHPXProject/hpx/pull/8304) | hpx::partial_sort, size: 1000, step: 1 (par) | +9% |
+|  |  |  | hpx::partial_sort, size: 100000, step: 1000 (par) | -9% |
 |  | [25843c838a14](../2026/medusa00/20261129T153659Z-25843c838a14-b0/README.md) | [#8287](https://github.com/TheHPXProject/hpx/pull/8287) | hpx::partial_sort, size: 1000, step: 1 (par) | -5% |
 |  |  |  | hpx::partial_sort, size: 100000, step: 1000 (par) | +10% |
 |  | [83b52a21d6ca](../2026/medusa00/20261129T153508Z-83b52a21d6ca-b0/README.md) | [#8288](https://github.com/TheHPXProject/hpx/pull/8288) | hpx::partial_sort, size: 100000, step: 1000 (par) | +17% |
@@ -1242,6 +1244,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+|  | [4fe4679dd448](../2026/medusa00/20261130T010105Z-4fe4679dd448-b0/README.md) | [#8304](https://github.com/TheHPXProject/hpx/pull/8304) | hpx::util::extra_data::get (new object) | +6% |
 | 8 | [bc4f22564c3e](../2026/medusa00/20261129T150208Z-bc4f22564c3e-b0/README.md) | [#8295](https://github.com/TheHPXProject/hpx/pull/8295) | hpx::util::extra_data::get (new object) | +8% |
 | 7 | [992b7aef3485](../2026/medusa00/20261127T231947Z-992b7aef3485-b0/README.md) | [#8210](https://github.com/TheHPXProject/hpx/pull/8210) | hpx::util::extra_data::get (new object) | +7% |
 |  | [637963332e85](../2026/medusa00/20261127T231714Z-637963332e85-b0/README.md) | [#8258](https://github.com/TheHPXProject/hpx/pull/8258) | hpx::util::extra_data::get (new object) | -5% |
