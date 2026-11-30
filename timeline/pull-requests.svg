@@ -313,18 +313,13 @@ z
    </g>
    <g id="PathCollection_3">
     <g clip-path="url(#p1100070c9a)">
-     <use xlink:href="#m1ca79ca928" x="245.660223" y="67.6512" style="fill: #d62728; fill-opacity: 0.8; stroke: #d62728; stroke-opacity: 0.8"/>
-    </g>
-   </g>
-   <g id="PathCollection_4">
-    <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m1ca79ca928" x="238.842242" y="67.6512" style="fill: #d62728; fill-opacity: 0.8; stroke: #d62728; stroke-opacity: 0.8"/>
     </g>
    </g>
    <g id="text_21">
-    <text style="fill: #262626; font: 6.5px 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start" x="372.63456" y="69.354403" transform="rotate(-0 372.63456 69.354403)">2, largest +12% hpx::remove_if (par)</text>
+    <text style="fill: #262626; font: 6.5px 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start" x="372.63456" y="69.354403" transform="rotate(-0 372.63456 69.354403)">1: +6% hpx::small_vector (int, 8)</text>
    </g>
-   <g id="PathCollection_5">
+   <g id="PathCollection_4">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m1ca79ca928" x="238.245426" y="86.0256" style="fill: #d62728; fill-opacity: 0.8; stroke: #d62728; stroke-opacity: 0.8"/>
     </g>
@@ -332,7 +327,7 @@ z
    <g id="text_22">
     <text style="fill: #262626; font: 6.5px 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start" x="372.63456" y="87.728803" transform="rotate(-0 372.63456 87.728803)">1: +6% hpx::small_vector (fxn:void(), 8)</text>
    </g>
-   <g id="PathCollection_6">
+   <g id="PathCollection_5">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m1ca79ca928" x="237.667904" y="104.4" style="fill: #d62728; fill-opacity: 0.8; stroke: #d62728; stroke-opacity: 0.8"/>
     </g>
@@ -340,7 +335,7 @@ z
    <g id="text_23">
     <text style="fill: #262626; font: 6.5px 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start" x="372.63456" y="106.103203" transform="rotate(-0 372.63456 106.103203)">1: +5% hpx::partial_sort, size: 1000, step: 1 (par)</text>
    </g>
-   <g id="PathCollection_7">
+   <g id="PathCollection_6">
     <defs>
      <path id="m0e2d9cb0fe" d="M 0 2.236068 
 C 0.593012 2.236068 1.161816 2.000462 1.581139 1.581139 
@@ -361,7 +356,7 @@ z
    <g id="text_24">
     <text style="fill: #262626; font: 6.5px 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start" x="372.63456" y="124.477603" transform="rotate(-0 372.63456 124.477603)">1: -5% hpx::small_vector (fxn:void(), 2)</text>
    </g>
-   <g id="PathCollection_8">
+   <g id="PathCollection_7">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m0e2d9cb0fe" x="224.852545" y="141.1488" style="fill: #2ca02c; fill-opacity: 0.8; stroke: #2ca02c; stroke-opacity: 0.8"/>
     </g>
@@ -369,12 +364,12 @@ z
    <g id="text_25">
     <text style="fill: #262626; font: 6.5px 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start" x="372.63456" y="142.852003" transform="rotate(-0 372.63456 142.852003)">1: -5% hpx::partial_sort, size: 1000, step: 1 (par)</text>
    </g>
-   <g id="PathCollection_9">
+   <g id="PathCollection_8">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m0e2d9cb0fe" x="221.022378" y="159.5232" style="fill: #2ca02c; fill-opacity: 0.8; stroke: #2ca02c; stroke-opacity: 0.8"/>
     </g>
    </g>
-   <g id="PathCollection_10">
+   <g id="PathCollection_9">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m0e2d9cb0fe" x="221.046167" y="159.5232" style="fill: #2ca02c; fill-opacity: 0.8; stroke: #2ca02c; stroke-opacity: 0.8"/>
     </g>
@@ -382,12 +377,12 @@ z
    <g id="text_26">
     <text style="fill: #262626; font: 6.5px 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start" x="372.63456" y="161.226403" transform="rotate(-0 372.63456 161.226403)">2, largest -8% transform_reduce (par)</text>
    </g>
-   <g id="PathCollection_11">
+   <g id="PathCollection_10">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m1ca79ca928" x="244.974871" y="177.8976" style="fill: #d62728; fill-opacity: 0.8; stroke: #d62728; stroke-opacity: 0.8"/>
     </g>
    </g>
-   <g id="PathCollection_12">
+   <g id="PathCollection_11">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m1ca79ca928" x="252.283297" y="177.8976" style="fill: #d62728; fill-opacity: 0.8; stroke: #d62728; stroke-opacity: 0.8"/>
     </g>
@@ -395,17 +390,17 @@ z
    <g id="text_27">
     <text style="fill: #262626; font: 6.5px 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start" x="372.63456" y="179.600803" transform="rotate(-0 372.63456 179.600803)">2, largest +19% hpx::merge (par_unseq)</text>
    </g>
-   <g id="PathCollection_13">
+   <g id="PathCollection_12">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m1ca79ca928" x="246.157874" y="196.272" style="fill: #d62728; fill-opacity: 0.8; stroke: #d62728; stroke-opacity: 0.8"/>
     </g>
    </g>
-   <g id="PathCollection_14">
+   <g id="PathCollection_13">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m0e2d9cb0fe" x="178.892598" y="196.272" style="fill: #2ca02c; fill-opacity: 0.8; stroke: #2ca02c; stroke-opacity: 0.8"/>
     </g>
    </g>
-   <g id="PathCollection_15">
+   <g id="PathCollection_14">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m0e2d9cb0fe" x="116.775717" y="196.272" style="fill: #2ca02c; fill-opacity: 0.8; stroke: #2ca02c; stroke-opacity: 0.8"/>
     </g>
@@ -413,22 +408,22 @@ z
    <g id="text_28">
     <text style="fill: #262626; font: 6.5px 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start" x="372.63456" y="198.065594" transform="rotate(-0 372.63456 198.065594)">3, largest -61% scheduler latency - sparse (post)</text>
    </g>
-   <g id="PathCollection_16">
+   <g id="PathCollection_15">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m1ca79ca928" x="237.64151" y="214.6464" style="fill: #d62728; fill-opacity: 0.8; stroke: #d62728; stroke-opacity: 0.8"/>
     </g>
    </g>
-   <g id="PathCollection_17">
+   <g id="PathCollection_16">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m0e2d9cb0fe" x="223.790074" y="214.6464" style="fill: #2ca02c; fill-opacity: 0.8; stroke: #2ca02c; stroke-opacity: 0.8"/>
     </g>
    </g>
-   <g id="PathCollection_18">
+   <g id="PathCollection_17">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m0e2d9cb0fe" x="177.015834" y="214.6464" style="fill: #2ca02c; fill-opacity: 0.8; stroke: #2ca02c; stroke-opacity: 0.8"/>
     </g>
    </g>
-   <g id="PathCollection_19">
+   <g id="PathCollection_18">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m0e2d9cb0fe" x="212.007471" y="214.6464" style="fill: #2ca02c; fill-opacity: 0.8; stroke: #2ca02c; stroke-opacity: 0.8"/>
     </g>
@@ -436,7 +431,7 @@ z
    <g id="text_29">
     <text style="fill: #262626; font: 6.5px 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start" x="372.63456" y="216.349603" transform="rotate(-0 372.63456 216.349603)">4, largest -36% hpx::small_vector (int, 16)</text>
    </g>
-   <g id="PathCollection_20">
+   <g id="PathCollection_19">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m0e2d9cb0fe" x="222.401096" y="233.0208" style="fill: #2ca02c; fill-opacity: 0.8; stroke: #2ca02c; stroke-opacity: 0.8"/>
     </g>
@@ -444,7 +439,7 @@ z
    <g id="text_30">
     <text style="fill: #262626; font: 6.5px 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start" x="372.63456" y="234.724003" transform="rotate(-0 372.63456 234.724003)">1: -7% future overhead - create_thread_hierarchical - latch (no-executo…</text>
    </g>
-   <g id="PathCollection_21">
+   <g id="PathCollection_20">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m0e2d9cb0fe" x="224.684219" y="251.3952" style="fill: #2ca02c; fill-opacity: 0.8; stroke: #2ca02c; stroke-opacity: 0.8"/>
     </g>
@@ -452,7 +447,7 @@ z
    <g id="text_31">
     <text style="fill: #262626; font: 6.5px 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start" x="372.63456" y="253.098403" transform="rotate(-0 372.63456 253.098403)">1: -5% hpx::merge (par_unseq)</text>
    </g>
-   <g id="PathCollection_22">
+   <g id="PathCollection_21">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m1ca79ca928" x="237.535154" y="269.7696" style="fill: #d62728; fill-opacity: 0.8; stroke: #d62728; stroke-opacity: 0.8"/>
     </g>
@@ -460,7 +455,7 @@ z
    <g id="text_32">
     <text style="fill: #262626; font: 6.5px 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start" x="372.63456" y="271.472803" transform="rotate(-0 372.63456 271.472803)">1: +5% hpx::small_vector (fxn:void(), 4)</text>
    </g>
-   <g id="PathCollection_23">
+   <g id="PathCollection_22">
     <g clip-path="url(#p1100070c9a)">
      <use xlink:href="#m0e2d9cb0fe" x="224.831918" y="288.144" style="fill: #2ca02c; fill-opacity: 0.8; stroke: #2ca02c; stroke-opacity: 0.8"/>
     </g>
