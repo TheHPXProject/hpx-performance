@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "a894eb97ad9a3343ddd53832497c413578f7b97e",
+    "parents": [
+      "8b1184dfe01853a70520d0189b5d2ed41ab70f69",
+      "f3bd0d1435f0066c37161a96ea493c28d1564f15"
+    ],
+    "subject": "Merge pull request #8285 from GREYNINJA9/fix-8278-suspension-timer-timing",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-11-28T20:46:25-06:00",
+    "committer_date": "2026-11-28T20:46:25-06:00",
+    "pull_request": 8285,
+    "first_parent_count": 14504
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-11-30T01:16:11Z",
+    "finished": "2026-11-30T01:49:53Z",
+    "recorded": "2026-11-30T01:49:53+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON"
+    ]
+  }
+}
