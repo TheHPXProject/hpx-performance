@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "bc4f22564c3e3f34a8b1283a90e46322797f216d",
+    "parents": [
+      "df1ca8975e508fe0c8e8eb38c5edcbf355de3d41",
+      "bae7512c17c90846a9a7b7a6d0e3fc943853c235"
+    ],
+    "subject": "Merge pull request #8295 from TheHPXProject/suspending-late-workers",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-11-29T09:02:08-06:00",
+    "committer_date": "2026-11-29T09:02:08-06:00",
+    "pull_request": 8295,
+    "first_parent_count": 14507
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-11-30T03:00:10Z",
+    "finished": "2026-11-30T03:33:30Z",
+    "recorded": "2026-11-30T03:33:31+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON"
+    ]
+  }
+}
