@@ -1,0 +1,172 @@
+diff --git a/libs/core/schedulers/tests/performance/scheduler_latency_report.cpp b/libs/core/schedulers/tests/performance/scheduler_latency_report.cpp
+index f077109884..8dcd330f63 100644
+--- a/libs/core/schedulers/tests/performance/scheduler_latency_report.cpp
++++ b/libs/core/schedulers/tests/performance/scheduler_latency_report.cpp
+@@ -24,7 +24,9 @@
+ //  coarse timer they last longer than requested. The sparse, burst and
+ //  batch cases need other workers to take tasks from the creating worker's
+ //  queue; they are skipped with a scheduler that does not steal and with
+-//  only one worker.
++//  only one worker. The steps wait in real time, so each case runs only
++//  --warmup untimed steps before the timed ones, instead of the default of
++//  the performance tests (40 with nanobench), which took most of the time.
+ 
+ #include <hpx/config.hpp>
+ #include <hpx/algorithm.hpp>
+@@ -159,6 +161,7 @@ namespace {
+ int hpx_main(variables_map& vm)
+ {
+     std::size_t const steps = vm["test_count"].as<std::size_t>();
++    std::size_t const warmup = vm["warmup"].as<std::size_t>();
+ 
+     hpx::util::perftests_init(vm, "scheduler_latency_report");
+ 
+@@ -168,13 +171,15 @@ int hpx_main(variables_map& vm)
+     if (scheduler_steals())
+     {
+         hpx::util::perftests_report("scheduler latency - sparse", "post", steps,
++            warmup,
+             [gap = vm["sparse-gap"].as<std::uint64_t>()] { sparse(200, gap); });
+ 
+         hpx::util::perftests_report("scheduler latency - burst", "post", steps,
++            warmup,
+             [gap = vm["burst-gap"].as<std::uint64_t>()] { burst(10, gap); });
+ 
+         hpx::util::perftests_report("scheduler latency - batch",
+-            "parallel_executor", steps,
++            "parallel_executor", steps, warmup,
+             [gap = vm["batch-gap"].as<std::uint64_t>()] { batch(100, gap); });
+     }
+     else
+@@ -184,7 +189,7 @@ int hpx_main(variables_map& vm)
+     }
+ 
+     hpx::util::perftests_report("scheduler latency - loop", "par", steps,
+-        [gap = vm["loop-gap"].as<std::uint64_t>()] { loop(100, gap); });
++        warmup, [gap = vm["loop-gap"].as<std::uint64_t>()] { loop(100, gap); });
+ 
+     hpx::util::perftests_print_times();
+ 
+@@ -211,7 +216,11 @@ int main(int argc, char* argv[])
+          "idle time before each parallel loop (in us)")
+ 
+         ("test_count", value<std::size_t>()->default_value(10),
+-         "number of timed steps of each case");
++         "number of timed steps of each case")
++
++        ("warmup", value<std::size_t>()->default_value(2),
++         "number of untimed steps of each case before the timed ones (a "
++         "step takes 0.1 to 0.3 s)");
+     // clang-format on
+ 
+     hpx::util::perftests_cfg(cmdline);
+diff --git a/libs/core/testing/include/hpx/testing/performance.hpp b/libs/core/testing/include/hpx/testing/performance.hpp
+index 89ce511f89..dba7ed8ccf 100644
+--- a/libs/core/testing/include/hpx/testing/performance.hpp
++++ b/libs/core/testing/include/hpx/testing/performance.hpp
+@@ -43,4 +43,14 @@ namespace hpx::util {
+ 
+     HPX_CXX_CORE_EXPORT HPX_CORE_EXPORT void perftests_print_times();
+ #endif
++
++    /// Like the perftests_report above, but runs \a test (after \a pretest)
++    /// \a warmup times untimed before the \a steps timed runs, instead of the
++    /// default (40 times with nanobench, once without). For tests whose runs
++    /// take long, where the default warmup takes much longer than the timed
++    /// runs.
++    HPX_CXX_CORE_EXPORT HPX_CORE_EXPORT void perftests_report(
++        std::string const& name, std::string const& exec,
++        std::size_t const steps, std::size_t const warmup,
++        hpx::function<void()>&& test, hpx::function<void()> pretest = nullptr);
+ }    // namespace hpx::util
+diff --git a/libs/core/testing/src/performance.cpp b/libs/core/testing/src/performance.cpp
+index 2663fd1c52..12ee9c9ec3 100644
+--- a/libs/core/testing/src/performance.cpp
++++ b/libs/core/testing/src/performance.cpp
+@@ -251,8 +251,8 @@ average: {{average(elapsed)}}
+ 
+ #if defined(HPX_HAVE_NANOBENCH)
+     void perftests_report(std::string const& name, std::string const& exec,
+-        std::size_t const steps, hpx::function<void()>&& test,
+-        hpx::function<void()> pretest)
++        std::size_t const steps, std::size_t const warmup,
++        hpx::function<void()>&& test, hpx::function<void()> pretest)
+     {
+         if (steps == 0)
+             return;
+@@ -263,6 +263,7 @@ average: {{average(elapsed)}}
+                 .name(name)
+                 .context("executor", exec)
+                 .epochs(steps)
++                .warmup(warmup)
+                 .run(test);
+         }
+         else
+@@ -271,6 +272,7 @@ average: {{average(elapsed)}}
+                 .name(name)
+                 .context("executor", exec)
+                 .epochs(steps)
++                .warmup(warmup)
+                 .run([&]() {
+                     // nanobench doesn't allow separating pretest from test
+                     pretest();
+@@ -279,6 +281,14 @@ average: {{average(elapsed)}}
+         }
+     }
+ 
++    void perftests_report(std::string const& name, std::string const& exec,
++        std::size_t const steps, hpx::function<void()>&& test,
++        hpx::function<void()> pretest)
++    {
++        perftests_report(name, exec, steps, detail::nanobench_warmup,
++            HPX_MOVE(test), HPX_MOVE(pretest));
++    }
++
+     // Print all collected results to the provided stream,
+     // formatted the json according to the provided
+     // "mustache-style" template
+@@ -318,19 +328,23 @@ average: {{average(elapsed)}}
+     }
+ #else
+     void perftests_report(std::string const& name, std::string const& exec,
+-        std::size_t const steps, hpx::function<void()>&& test,
+-        hpx::function<void()> pretest)
++        std::size_t const steps, std::size_t const warmup,
++        hpx::function<void()>&& test, hpx::function<void()> pretest)
+     {
+         if (steps == 0)
+             return;
+ 
+-        // First iteration to cache the data
+-        if (!pretest.empty())
++        // Untimed iterations to cache the data
++        for (std::size_t i = 0; i != warmup; ++i)
+         {
+-            pretest();
++            if (!pretest.empty())
++            {
++                pretest();
++            }
++
++            test();
+         }
+ 
+-        test();
+         using timer = std::chrono::high_resolution_clock;
+         for (std::size_t i = 0; i != steps; ++i)
+         {
+@@ -351,6 +365,14 @@ average: {{average(elapsed)}}
+         }
+     }
+ 
++    void perftests_report(std::string const& name, std::string const& exec,
++        std::size_t const steps, hpx::function<void()>&& test,
++        hpx::function<void()> pretest)
++    {
++        perftests_report(
++            name, exec, steps, 1, HPX_MOVE(test), HPX_MOVE(pretest));
++    }
++
+     void perftests_print_times()
+     {
+         std::cout << detail::times();

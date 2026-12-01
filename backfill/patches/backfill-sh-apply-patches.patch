@@ -1,0 +1,41 @@
+diff --git a/.jenkins/lsu-perftests/backfill/backfill.sh b/.jenkins/lsu-perftests/backfill/backfill.sh
+index 542d8b373e..4fc695da10 100755
+--- a/.jenkins/lsu-perftests/backfill/backfill.sh
++++ b/.jenkins/lsu-perftests/backfill/backfill.sh
+@@ -148,6 +148,28 @@ while read -r commit; do
+         log "[${n}/${total}] ${short}: checkout failed, skipped"
+         continue
+     fi
++    # Local backport: #7985 (2 warmup steps in the scheduler latency report)
++    backport=${base}/warmup.patch
++    if git -C "${src}" apply --reverse --check "${backport}" 2> /dev/null; then
++        log "[${n}/${total}] ${short}: ${backport} is already in the commit"
++        backport=
++    elif ! git -C "${src}" apply "${backport}"; then
++        log "[${n}/${total}] ${short}: ${backport} doesn't apply, stopping"
++        exit 1
++    fi
++    # Local fix: from #8167 (7f7a5193f1) until d743f131ca master doesn't
++    # compile (the extra data ids #8146 added)
++    fix=${base}/extra-data-id.patch
++    if git -C "${src}" merge-base --is-ancestor 7f7a5193f1 "${commit}" 2> /dev/null &&
++        ! git -C "${src}" merge-base --is-ancestor d743f131ca "${commit}" 2> /dev/null; then
++        if ! git -C "${src}" apply "${fix}"; then
++            log "[${n}/${total}] ${short}: ${fix} doesn't apply, stopping"
++            exit 1
++        fi
++        log "[${n}/${total}] ${short}: applied ${fix}"
++        cat ${backport:+"${backport}"} "${fix}" > "${base}/backports-current.patch"
++        backport=${base}/backports-current.patch
++    fi
+     cp "${hpx}/tools/perftests_ci/perftests_plot.py" \
+         "${hpx}/tools/perftests_ci/perftests_timeline.py" "${src}/tools/perftests_ci/"
+ 
+@@ -187,6 +209,7 @@ while read -r commit; do
+     cp -r "${src}"/jenkins-hpx-perftests.out "${src}"/jenkins-hpx-perftests.err \
+         "${src}"/jenkins-hpx-perftests-*.txt "${src}/perftests-reports" \
+         "${run_dir}" 2> /dev/null
++    [[ -n "${backport}" ]] && cp "${backport}" "${run_dir}/backport.txt"
+ 
+     if ! recorded "${run_dir}/perftests-reports"; then
+         log "[${n}/${total}] ${short}: the run wasn't recorded, not added"
