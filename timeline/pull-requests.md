@@ -8,10 +8,11 @@ The commits after which a measurement changed for good since v2.0.0, and at leas
 
 | Pull request | Merged | Measurement | Change |
 | --- | --- | --- | --- |
+| [#8198](https://github.com/TheHPXProject/hpx/pull/8198) | [2026-12-02](../2026/medusa00/20261202T002211Z-8015002c4aa9-b0/README.md) | hpx::small_vector (int, 8) | +5% |
 | [#8270](https://github.com/TheHPXProject/hpx/pull/8270) | [2026-11-30](../2026/medusa00/20261130T010844Z-921a8b4180d5-b0/README.md) | hpx::is_heap (seq) | +67% |
 | [#8295](https://github.com/TheHPXProject/hpx/pull/8295) | [2026-11-29](../2026/medusa00/20261129T150208Z-bc4f22564c3e-b0/README.md) | hpx::merge (shared_suspending_fork_join_executor) | +24% |
 |  |  | hpx::merge (suspending_fork_join_executor) | +18% |
-| [#8165](https://github.com/TheHPXProject/hpx/pull/8165) | [2026-11-24](../2026/medusa00/20261124T180119Z-9165643c264f-b0/README.md) | hpx::small_vector (fxn:void(), 8) | +6% |
+| [#8225](https://github.com/TheHPXProject/hpx/pull/8225) | [2026-11-25](../2026/medusa00/20261125T203809Z-da5e948b20fd-b0/README.md) | hpx::small_vector (int, 8) | +6% |
 | [#8170](https://github.com/TheHPXProject/hpx/pull/8170) | [2026-11-23](../2026/medusa00/20261123T155346Z-30d07dfcd052-b0/README.md) | hpx::partial_sort, size: 1000, step: 1 (par) | +5% |
 | [#8137](https://github.com/TheHPXProject/hpx/pull/8137) | [2026-11-23](../2026/medusa00/20261123T153642Z-88df87fc49dd-b0/README.md) | hpx::small_vector (fxn:void(), 2) | -5% |
 | [#7815](https://github.com/TheHPXProject/hpx/pull/7815) | [2026-11-08](../2026/medusa00/20261108T210210Z-29e648ba019b-b0/README.md) | hpx::partial_sort, size: 1000, step: 1 (par) | -5% |
@@ -23,7 +24,7 @@ The commits after which a measurement changed for good since v2.0.0, and at leas
 |  |  | scheduler latency - batch (parallel_executor) | -35% |
 |  |  | Stream benchmark - Add (parallel_executor_default_parallel_policy_allocator) | +13% |
 | [#7926](https://github.com/TheHPXProject/hpx/pull/7926) | [2026-10-31](../2026/medusa00/20261031T113857Z-4b2db341e39e-b0/README.md) | hpx::small_vector (int, 16) | -36% |
-|  |  | hpx::small_vector (fxn:void(), 8) | -6% |
+|  |  | hpx::small_vector (int, 8) | -15% |
 |  |  | hpx::partial_sort, size: 1000, step: 1 (seq) | +5% |
 | [#7872](https://github.com/TheHPXProject/hpx/pull/7872) | [2026-10-27](../2026/medusa00/20261027T113128Z-d6cd9372b23e-b0/README.md) | future overhead - create_thread_hierarchical - latch (no-executor) | -7% |
 | [#7879](https://github.com/TheHPXProject/hpx/pull/7879) | [2026-10-26](../2026/medusa00/20261026T210937Z-2acdd1c7de18-b0/README.md) | hpx::merge (par_unseq) | -5% |
