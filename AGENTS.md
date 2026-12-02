@@ -37,6 +37,7 @@ The history tools find runs only as `[0-9][0-9][0-9][0-9]/<node>/<run>/metadata.
 
 - **Warmup patch:** 49 runs of commits before [#7985](https://github.com/TheHPXProject/hpx/pull/7985) were built with its warmup patch. The other 44 runs before #7985 were not. So the scheduler latency report before #7985 mixes two warmup settings. `backfill/patched-runs.tsv` says which runs had the patch.
 - **Build-fix patch:** the 10 runs from [#8167](https://github.com/TheHPXProject/hpx/pull/8167) up to [d743f131ca](https://github.com/TheHPXProject/hpx/commit/d743f131ca) were built with a patch that only makes them compile.
+- **`hpx::is_heap` (seq) before [#8186](https://github.com/TheHPXProject/hpx/pull/8186):** the benchmark measured nothing (the compiler optimized the work away, about 1.6 ns), so its 362 rows from before [c2f903f667](https://github.com/TheHPXProject/hpx/commit/c2f903f667) were removed from `timeline.csv` by hand. The runs still hold them in `summary.json`. Uploads only append to `timeline.csv`, so this lasts; if you rebuild it with `perftests_history.py`, remove those rows again (`benchmark_is_heap`, `hpx::is_heap`, `seq`, `first_parent_count` below 14509) before redrawing.
 - **Comparability:** runs are comparable only if they were built at a path of the same length as the Jenkins workspace (47 characters). HPX's backfill README explains why.
 
 ## Working with a clone
