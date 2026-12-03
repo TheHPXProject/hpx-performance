@@ -2,7 +2,15 @@
 
 [Performance history](../README.md)
 
-![scheduler_throughput_report](scheduler_throughput_report.svg)
+![scheduler_throughput_report](scheduler_throughput_report.svg "Ran with 20 threads, 25 executions, tasks=100000 delay=1000 test_count=10")
+
+## Arguments
+
+The arguments the benchmark ran with (from the HPX tree at each commit: the threads, localities, executions and arguments of its performance test in CMake, and the default values of the options it declares), from the commit of each row on; executions is how often the benchmark ran for each run. Some of the runs added by hand were built with a patch, see [backfill/README.md](../backfill/README.md).
+
+| From | Pull request | Threads | Executions | Arguments | HPX options |
+| --- | --- | --- | --- | --- | --- |
+| 3094e4aae085 | [#7888](https://github.com/TheHPXProject/hpx/pull/7888) | 20 | 25 | `tasks=100000` `delay=1000` `test_count=10` |  |
 
 Medians that moved by more than 5% against the median of up to 3 runs before it, not reaching back past the last change (+ is slower); the numbers are those on the graph.
 

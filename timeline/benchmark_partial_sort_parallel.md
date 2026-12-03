@@ -2,12 +2,22 @@
 
 [Performance history](../README.md)
 
-![benchmark_partial_sort_parallel](benchmark_partial_sort_parallel.svg)
+![benchmark_partial_sort_parallel](benchmark_partial_sort_parallel.svg "Ran with 4 threads, 30 executions, test_count=25")
+
+## Arguments
+
+The arguments the benchmark ran with (from the HPX tree at each commit: the threads, localities, executions and arguments of its performance test in CMake, and the default values of the options it declares), from the commit of each row on; executions is how often the benchmark ran for each run. Some of the runs added by hand were built with a patch, see [backfill/README.md](../backfill/README.md).
+
+| From | Pull request | Threads | Executions | Arguments | HPX options |
+| --- | --- | --- | --- | --- | --- |
+| 2ea47251a4b9 | [#6514](https://github.com/TheHPXProject/hpx/pull/6514) | 4 | 30 | `test_count=25` |  |
 
 Medians that moved by more than 5% against the median of up to 3 runs before it, not reaching back past the last change (+ is slower); the numbers are those on the graph.
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+|  | [42c7a24b5690](../2026/medusa00/20261203T171357Z-42c7a24b5690-b0/README.md) | [#8307](https://github.com/TheHPXProject/hpx/pull/8307) | hpx::partial_sort, size: 1000, step: 1 (par) | +6% |
+|  |  |  | hpx::partial_sort, size: 100000, step: 1000 (par) | -10% |
 |  | [d9666c6e25ff](../2026/medusa00/20261203T165440Z-d9666c6e25ff-b0/README.md) | [#8362](https://github.com/TheHPXProject/hpx/pull/8362) | hpx::partial_sort, size: 1000, step: 1 (par) | -5% |
 |  |  |  | hpx::partial_sort, size: 100000, step: 1000 (par) | -8% |
 |  | [0eb1dda42450](../2026/medusa00/20261203T165356Z-0eb1dda42450-b0/README.md) | [#8350](https://github.com/TheHPXProject/hpx/pull/8350) | hpx::partial_sort, size: 100000, step: 1000 (par) | +11% |

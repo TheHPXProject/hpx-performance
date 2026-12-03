@@ -2,7 +2,15 @@
 
 [Performance history](../README.md)
 
-![extra_data_benchmark](extra_data_benchmark.svg)
+![extra_data_benchmark](extra_data_benchmark.svg "Ran with 1 thread, 30 executions, test_count=10 lookups=1000000")
+
+## Arguments
+
+The arguments the benchmark ran with (from the HPX tree at each commit: the threads, localities, executions and arguments of its performance test in CMake, and the default values of the options it declares), from the commit of each row on; executions is how often the benchmark ran for each run. Some of the runs added by hand were built with a patch, see [backfill/README.md](../backfill/README.md).
+
+| From | Pull request | Threads | Executions | Arguments | HPX options |
+| --- | --- | --- | --- | --- | --- |
+| 7f7a5193f14c | [#8167](https://github.com/TheHPXProject/hpx/pull/8167) | 1 | 30 | `test_count=10` `lookups=1000000` |  |
 
 Medians that moved by more than 5% against the median of up to 3 runs before it, not reaching back past the last change (+ is slower); the numbers are those on the graph.
 
