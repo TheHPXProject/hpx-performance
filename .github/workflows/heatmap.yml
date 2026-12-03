@@ -37,6 +37,7 @@ jobs:
         with:
           sparse-checkout: |
             /timeline.csv
+            /arguments.csv
             /timeline/README-timeline.md
             /heatmap/
           sparse-checkout-cone-mode: false

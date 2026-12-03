@@ -5,8 +5,9 @@ Usage: build_heatmap.py <path to hpx-performance checkout> [--hpx <HPX clone>]
                         [-o index.html]
 
 Reads timeline.csv (and, when present, the run directories' metadata.json for
-the commit subjects and timeline/README-timeline.md for the list of
-measurements whose level goes up and down) and writes one self-contained HTML
+the commit subjects, timeline/README-timeline.md for the list of
+measurements whose level goes up and down, and arguments.csv for the
+arguments the benchmarks ran with) and writes one self-contained HTML
 page: a row per measurement, a column per master commit, coloured by the
 change of the median time. A run whose metadata.json is not on disk (a sparse
 checkout) gets its subject from the HPX clone given with --hpx, if any (only
@@ -55,6 +56,43 @@ def noisy_labels(repo):
         return ""
     m = re.search(r"level goes up and down[^:]*:(.*)", text)
     return m.group(1) if m else ""
+
+
+def describe_arguments(row):
+    """The settings of one change of a benchmark's arguments, in one line."""
+    parts = []
+    if row["threads"]:
+        plural = "" if row["threads"] == "1" else "s"
+        parts.append(f"{row['threads']} thread{plural}")
+    if row["localities"]:
+        plural = "y" if row["localities"] == "1" else "ies"
+        parts.append(f"{row['localities']} localit{plural}")
+    parts.append(f"{row['executions']} executions")
+    if row["arguments"]:
+        parts.append(row["arguments"])
+    if row["hpx_options"]:
+        parts.append(" ".join(f"--{o}" for o in row["hpx_options"].split()))
+    return ", ".join(parts)
+
+
+def arguments_by_column(repo, ordered):
+    """The changes of the arguments of every benchmark (arguments.csv), as
+    [first column, description] pairs: a change holds from the first commit
+    at or after its own."""
+    try:
+        with open(repo / "arguments.csv", newline="") as f:
+            changes = list(csv.DictReader(f))
+    except OSError:
+        return {}
+    counts = [int(r["first_parent_count"]) for r in ordered]
+    result = {}
+    for row in sorted(changes, key=lambda r: int(r["first_parent_count"])):
+        count = int(row["first_parent_count"])
+        col = next((i for i, c in enumerate(counts) if c >= count), None)
+        if col is not None:
+            result.setdefault(row["benchmark"], []).append(
+                [col, describe_arguments(row)])
+    return result
 
 
 def main():
@@ -113,6 +151,7 @@ def main():
         "nodes": sorted({r["node"] for r in rows}),
         "commits": commits,
         "series": sorted(series.values(), key=lambda s: s["b"]),
+        "args": arguments_by_column(args.repo, ordered),
     }
     payload = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     template = (HERE / "template.html").read_text()

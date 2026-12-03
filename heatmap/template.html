@@ -144,7 +144,14 @@ tbody tr:hover { background: var(--surface2); }
 <script>
 "use strict";
 const D = JSON.parse(document.getElementById("data").textContent);
-const C = D.commits, S = D.series, M = C.length;
+const C = D.commits, S = D.series, M = C.length, A = D.args || {};
+// the arguments a benchmark ran with at a column (the last change at or before it)
+function argsAt(b, col) {
+  let text = null;
+  for (const [from, t] of A[b] || []) if (from <= col) text = t;
+  return text;
+}
+const argsNow = b => { const a = A[b]; return a && a.length ? a[a.length - 1][1] : null; };
 const ROW_H = 11, GROUP_H = 20, GROUP_GAP = 4, STRIP_H = 46;
 const PERF = "https://github.com/TheHPXProject/hpx-performance/tree/main/";
 const HPX = "https://github.com/TheHPXProject/hpx/";
@@ -303,8 +310,8 @@ function drawStrip() {
 function drawLabels() {
   let html = "";
   rows.forEach((r, ri) => {
-    if (r.type === "group") html += `<div class="glab" style="top:${r.y}px" data-g="${esc(r.g.name)}" title="Click to ${r.collapsed ? "expand" : "collapse"}"><span class="caret">${r.collapsed ? "▸" : "▾"}</span>${esc(r.g.name)} <span class="cnt">${r.members.length}</span></div>`;
-    else { const s = S[r.si]; html += `<div class="slab${s.noisy ? " noisy" : ""}" id="lab${ri}" style="top:${r.y}px" title="${esc(full(s))}">${esc(short(s))}</div>`; }
+    if (r.type === "group") html += `<div class="glab" style="top:${r.y}px" data-g="${esc(r.g.name)}" title="${argsNow(r.g.name) ? "Ran with " + esc(argsNow(r.g.name)) + "&#10;" : ""}Click to ${r.collapsed ? "expand" : "collapse"}"><span class="caret">${r.collapsed ? "▸" : "▾"}</span>${esc(r.g.name)} <span class="cnt">${r.members.length}</span></div>`;
+    else { const s = S[r.si]; html += `<div class="slab${s.noisy ? " noisy" : ""}" id="lab${ri}" style="top:${r.y}px" title="${esc(full(s))}${argsNow(s.b) ? "&#10;Ran with " + esc(argsNow(s.b)) : ""}">${esc(short(s))}</div>`; }
   });
   const el = $("labels"); el.style.height = totalH + "px"; el.innerHTML = html;
 }
@@ -331,7 +338,9 @@ function showTip(html, ev) {
 const commitLine = c => `<b>${prLabel(c)}</b> ${esc(c.t)} <span class="m">· ${c.h.slice(0, 8)} · ${fmtD(c.d)}</span>`;
 function cellTip(si, col) {
   const s = S[si], c = C[col], m = s.med[col];
+  const a = argsAt(s.b, col);
   let h = commitLine(c) + `<br><span class="m">${esc(s.b)}</span><br>${esc(full(s))}${s.noisy ? ' <span class="m">(goes up and down)</span>' : ""}<br>`;
+  if (a) h += `<span class="m">ran with ${esc(a)}</span><br>`;
   if (m == null) return h + '<span class="m">not measured</span>';
   h += `<span class="sw" style="background:${colourOf(val(si, col))}"></span><b>${fmtT(m)}</b> <span class="m">median, ${fmtT(s.lo[col])} – ${fmtT(s.hi[col])}</span>`;
   h += `<br>${fmtP(pctOf(s.rb[col]))} <span class="m">against its first runs</span>`;
