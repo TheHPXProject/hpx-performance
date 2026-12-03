@@ -1,0 +1,71 @@
+# Copyright (c) 2026 Hartmut Kaiser
+#
+# SPDX-License-Identifier: BSL-1.0
+# Distributed under the Boost Software License, Version 1.0. (See accompanying
+# file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
+
+# Builds the heatmap page of the performance history (heatmap/build_heatmap.py
+# with heatmap/template.html) from timeline.csv and deploys it to GitHub Pages
+# as the only file of the site. Runs after every push to main, so the page
+# follows the runs Jenkins and the backfills add; nothing generated is
+# committed. Needs Settings > Pages > Source set to "GitHub Actions".
+
+name: Heatmap page
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# one deployment at a time; a push while one runs queues the newest only
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # the files the page is built from, not the runs (the full history is
+      # large)
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /timeline.csv
+            /timeline/README-timeline.md
+            /heatmap/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+
+      # the subjects of the commits: their runs' metadata.json files are not
+      # checked out, and only the commits of HPX are needed
+      - name: Clone the commits of HPX
+        run: >-
+          git clone --quiet --bare --filter=tree:0 --single-branch
+          --branch master https://github.com/TheHPXProject/hpx.git
+          "${RUNNER_TEMP}/hpx.git"
+
+      - name: Build the page
+        run: >-
+          mkdir -p "${RUNNER_TEMP}/site" &&
+          python3 heatmap/build_heatmap.py . --hpx "${RUNNER_TEMP}/hpx.git"
+          -o "${RUNNER_TEMP}/site/index.html"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

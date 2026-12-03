@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HPX performance history</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --surface2: #f6f6f6; --text: #191919; --text2: #666666; --line: #e2e2e2;
+  --mid: #efefef; --slow: #c4281c; --fast: #1b5fc0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #191919; --surface2: #232323; --text: #efefef; --text2: #9c9c9c; --line: #363636;
+    --mid: #383838; --slow: #ff6b63; --fast: #4f9df7;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 0 20px 250px; }
+h1 { font-size: 20px; margin: 18px 0 2px; }
+#sub { color: var(--text2); margin: 0 0 12px; max-width: 110ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin-bottom: 10px; }
+.ctl { display: flex; align-items: center; gap: 6px; color: var(--text2); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button, .btn { font: inherit; color: var(--text); background: var(--bg); border: 0; padding: 4px 10px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.btn { border: 1px solid var(--line); border-radius: 6px; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; color: var(--text2); margin-bottom: 8px; }
+.ramp { display: inline-block; width: 180px; height: 10px; border-radius: 2px; vertical-align: middle; margin: 0 6px;
+  background: linear-gradient(90deg, var(--fast), var(--mid), var(--slow)); }
+.key { display: inline-block; vertical-align: middle; margin-right: 5px; }
+.key.tick { width: 2px; height: 11px; background: var(--text); }
+.key.blank { width: 14px; height: 10px; border: 1px solid var(--line); }
+.key.dim { width: 14px; height: 10px; background: var(--slow); opacity: .3; }
+#strip { position: sticky; top: 0; z-index: 5; background: var(--bg); display: flex; padding-top: 4px;
+  border-bottom: 1px solid var(--line); }
+#strip .lab { width: 260px; flex: none; color: var(--text2); font-size: 11px; line-height: 1.25;
+  text-align: right; padding: 4px 10px 0 0; }
+#stripwrap { flex: 1; min-width: 0; position: relative; cursor: crosshair; }
+#stripc { display: block; }
+#axis { position: relative; height: 16px; font-size: 10px; color: var(--text2); }
+#axis span { position: absolute; top: 2px; padding-left: 3px; border-left: 1px solid var(--line); white-space: nowrap; }
+#body { display: flex; margin-top: 4px; }
+#labels { width: 260px; flex: none; position: relative; }
+.glab, .slab { position: absolute; left: 0; right: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.glab { font-weight: 600; font-size: 12px; line-height: 20px; cursor: pointer; user-select: none; }
+.glab .caret { display: inline-block; width: 12px; color: var(--text2); }
+.glab .cnt { font-weight: 400; color: var(--text2); }
+.glab:hover { text-decoration: underline; }
+.slab { font-size: 9.5px; line-height: 11px; color: var(--text2); text-align: right; }
+.slab.noisy { font-style: italic; opacity: .6; }
+.slab.on { color: var(--text); font-weight: 600; opacity: 1; }
+#plot { flex: 1; min-width: 0; position: relative; cursor: crosshair; }
+#heat { display: block; }
+.hl { position: absolute; pointer-events: none; display: none; }
+#colhl { top: 0; bottom: 0; border-left: 1px solid var(--text); border-right: 1px solid var(--text); }
+#rowhl { left: 0; right: 0; border-top: 1px solid var(--text); border-bottom: 1px solid var(--text); }
+#pincol { top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--text); }
+#tip { position: fixed; z-index: 20; display: none; pointer-events: none; max-width: 420px;
+  background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.18); padding: 7px 10px; font-size: 12px; }
+#tip .m { color: var(--text2); }
+.sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
+#detail { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--bg);
+  border-top: 1px solid var(--line); box-shadow: 0 -4px 14px rgba(0,0,0,.08); padding: 8px 20px 6px; }
+#dhead { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; min-height: 20px; }
+#dtitle { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#dtitle .m, #dinfo { color: var(--text2); font-weight: 400; }
+#dinfo { white-space: nowrap; }
+#dinfo b { color: var(--text); }
+a { color: var(--fast); }
+#dsvg { display: block; width: 100%; height: 150px; }
+#dsvg text { font-size: 10px; fill: var(--text2); }
+details { margin-top: 22px; }
+summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+table { border-collapse: collapse; margin-top: 8px; }
+th, td { text-align: left; padding: 3px 14px 3px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--text2); font-weight: 500; }
+td:nth-child(2), td.num { white-space: nowrap; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--surface2); }
+</style>
+</head>
+<body>
+<h1>HPX performance history</h1>
+<p id="sub"></p>
+
+<div class="controls">
+  <div class="ctl">Compare with
+    <span class="seg" data-k="mode">
+      <button data-v="base" aria-pressed="true" title="Each measurement against the median of its first 5 runs: shows where the level is now">its first runs</button>
+      <button data-v="prev" title="Each run against the median of the 5 runs before it: shows only where the level moved">the 5 runs before</button>
+    </span>
+  </div>
+  <div class="ctl">Colour range
+    <span class="seg" data-k="range">
+      <button data-v="0.1">±10%</button><button data-v="0.25" aria-pressed="true">±25%</button><button data-v="0.5">±50%</button><button data-v="1">±100%</button>
+    </span>
+  </div>
+  <div class="ctl">Measurements that go up and down
+    <span class="seg" data-k="noisy">
+      <button data-v="show">show</button><button data-v="dim" aria-pressed="true">dim</button><button data-v="hide">hide</button>
+    </span>
+  </div>
+  <button class="btn" id="collapse">Collapse all</button>
+</div>
+
+<div class="legend">
+  <span>faster<span class="ramp"></span>slower <span id="rangelab"></span></span>
+  <span><span class="key tick"></span>lasting change above 5%</span>
+  <span><span class="key blank"></span>not measured</span>
+  <span id="dimkey"><span class="key dim"></span>level goes up and down</span>
+</div>
+
+<div id="strip">
+  <div class="lab">measurements that changed for good<br>▲ slower &nbsp; ▼ faster</div>
+  <div id="stripwrap"><canvas id="stripc"></canvas><div id="axis"></div></div>
+</div>
+<div id="body">
+  <div id="labels"></div>
+  <div id="plot">
+    <canvas id="heat"></canvas>
+    <div class="hl" id="pincol"></div><div class="hl" id="colhl"></div><div class="hl" id="rowhl"></div>
+  </div>
+</div>
+
+<details id="changes" open>
+  <summary id="chsum"></summary>
+  <table><thead><tr><th>Pull request</th><th>Merged</th><th>Benchmark</th><th>Measurement</th><th>Change</th></tr></thead><tbody id="chbody"></tbody></table>
+</details>
+
+<div id="detail">
+  <div id="dhead"><div id="dtitle"><span class="m">Move over the heatmap to see a measurement over time; click to pin it.</span></div><div id="dinfo"></div></div>
+  <svg id="dsvg"></svg>
+</div>
+<div id="tip"></div>
+
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const C = D.commits, S = D.series, M = C.length;
+const ROW_H = 11, GROUP_H = 20, GROUP_GAP = 4, STRIP_H = 46;
+const PERF = "https://github.com/TheHPXProject/hpx-performance/tree/main/";
+const HPX = "https://github.com/TheHPXProject/hpx/";
+const $ = id => document.getElementById(id);
+const state = { mode: "base", range: 0.25, noisy: "dim", collapsed: new Set(), hov: null, pin: null };
+
+/* ---------- derived data ---------- */
+const median = a => { const s = [...a].sort((x, y) => x - y), n = s.length;
+  return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+
+S.forEach((s, si) => {
+  const idx = []; s.med.forEach((v, i) => { if (v != null && v > 0) idx.push(i); });
+  const v = idx.map(i => s.med[i]);
+  s.idx = idx;
+  s.base = v.length ? median(v.slice(0, 5)) : NaN;
+  s.rb = new Float32Array(M).fill(NaN);   // log ratio to the first runs
+  s.rp = new Float32Array(M).fill(NaN);   // log ratio to the 5 runs before
+  idx.forEach((i, k) => {
+    s.rb[i] = Math.log(v[k] / s.base);
+    if (k >= 3) s.rp[i] = Math.log(v[k] / median(v.slice(Math.max(0, k - 5), k)));
+  });
+  // Lasting changes: the median of 5 runs against that of the 5 runs before, above 5%.
+  s.changes = [];
+  if (s.noisy) return;
+  const cand = [];
+  for (let k = 5; k <= v.length - 3; k++) {
+    const r = median(v.slice(k, k + 5)) / median(v.slice(k - 5, k)) - 1;
+    if (Math.abs(r) > 0.05) cand.push({ k, r });
+  }
+  // Consecutive candidates of one sign are one step; it is at the largest single jump.
+  let i = 0;
+  while (i < cand.length) {
+    let j = i;
+    while (j + 1 < cand.length && cand[j + 1].k - cand[j].k <= 2 && Math.sign(cand[j + 1].r) === Math.sign(cand[i].r)) j++;
+    let best = cand[i], jump = -1, top = 0;
+    for (let c = i; c <= j; c++) {
+      const d = Math.abs(Math.log(v[cand[c].k] / v[cand[c].k - 1]));
+      if (d > jump) { jump = d; best = cand[c]; }
+      if (Math.abs(cand[c].r) > Math.abs(top)) top = cand[c].r;
+    }
+    s.changes.push({ s: si, col: idx[best.k], pct: top });
+    i = j + 1;
+  }
+});
+
+const groups = [];
+S.forEach((s, si) => {
+  let g = groups[groups.length - 1];
+  if (!g || g.name !== s.b) groups.push(g = { name: s.b, series: [] });
+  g.series.push(si);
+});
+const colChanges = Array.from({ length: M }, () => []);
+S.forEach(s => s.changes.forEach(c => colChanges[c.col].push(c)));
+const allChanges = colChanges.flat().sort((a, b) => b.col - a.col || Math.abs(b.pct) - Math.abs(a.pct));
+
+/* ---------- formatting ---------- */
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmtT = x => { if (x == null || !(x === x)) return "–";
+  const u = [[1, "s"], [1e-3, "ms"], [1e-6, "µs"], [1e-9, "ns"]];
+  for (const [f, n] of u) if (x >= f) return (x / f).toPrecision(3) + " " + n;
+  return (x / 1e-9).toPrecision(3) + " ns"; };
+const fmtP = r => (r >= 0 ? "+" : "−") + (Math.abs(r) * 100).toFixed(Math.abs(r) < 0.1 ? 1 : 0) + "%";
+const pctOf = lr => Math.exp(lr) - 1;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const fmtD = d => MONTHS[+d.slice(5, 7) - 1] + " " + +d.slice(8, 10);
+const short = s => s.n.replace(/^hpx::/, "").replace(/^Stream benchmark - /, "").replace(/^scheduler (latency|throughput) - /, "") + " · " + s.e;
+const full = s => s.n + " (" + s.e + ")";
+const prLabel = c => c.pr ? "#" + c.pr : c.h.slice(0, 8);
+const prLink = c => c.pr ? HPX + "pull/" + c.pr : HPX + "commit/" + c.h;
+
+/* ---------- colour ---------- */
+let P, LUT;
+function theme() {
+  const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue(n).trim();
+  P = { bg: g("--bg"), text: g("--text"), text2: g("--text2"), line: g("--line"), mid: g("--mid"), slow: g("--slow"), fast: g("--fast") };
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mid = rgb(P.mid), slow = rgb(P.slow), fast = rgb(P.fast);
+  LUT = [];
+  for (let k = 0; k <= 200; k++) {
+    const t = (k - 100) / 100, pole = t > 0 ? slow : fast, a = Math.abs(t);
+    LUT.push("rgb(" + mid.map((m, c) => Math.round(m + (pole[c] - m) * a)).join(",") + ")");
+  }
+}
+const colourOf = lr => LUT[Math.round((Math.max(-1, Math.min(1, lr / Math.log(1 + state.range))) + 1) * 100)];
+
+/* ---------- layout ---------- */
+let rows = [], totalH = 0, cw = 1, W = 0;
+const val = (si, i) => (state.mode === "base" ? S[si].rb : S[si].rp)[i];
+function buildRows() {
+  rows = []; let y = 0;
+  for (const g of groups) {
+    const members = g.series.filter(si => state.noisy !== "hide" || !S[si].noisy);
+    if (!members.length) continue;
+    const collapsed = state.collapsed.has(g.name);
+    const steady = members.filter(si => !S[si].noisy || state.noisy === "show");
+    rows.push({ type: "group", g, y, h: GROUP_H, collapsed, members, agg: steady.length ? steady : members });
+    y += GROUP_H;
+    if (!collapsed) for (const si of members) { rows.push({ type: "series", si, y, h: ROW_H }); y += ROW_H; }
+    y += GROUP_GAP;
+  }
+  totalH = y;
+}
+// A collapsed benchmark shows, for each commit, its measurement that is furthest from zero.
+function aggAt(r, i) {
+  let best = NaN, bsi = -1;
+  for (const si of r.agg) { const v = val(si, i); if (v === v && !(Math.abs(v) <= Math.abs(best))) { best = v; bsi = si; } }
+  return { v: best, si: bsi };
+}
+function sizeCanvas(c, w, h) {
+  const dpr = window.devicePixelRatio || 1;
+  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+  c.style.width = w + "px"; c.style.height = h + "px";
+  const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  return ctx;
+}
+const x0 = i => Math.round(i * cw);
+
+function drawHeat() {
+  W = $("plot").clientWidth; cw = W / M;
+  const ctx = sizeCanvas($("heat"), W, totalH);
+  for (const r of rows) {
+    if (r.type === "group" && !r.collapsed) continue;
+    const s = r.type === "series" ? S[r.si] : null;
+    const unsteady = s ? s.noisy : r.agg.every(si => S[si].noisy);
+    ctx.globalAlpha = unsteady && state.noisy === "dim" ? 0.3 : 1;
+    const top = r.type === "group" ? r.y + 3 : r.y, h = r.type === "group" ? r.h - 6 : r.h - 1;
+    for (let i = 0; i < M; i++) {
+      const v = s ? val(r.si, i) : aggAt(r, i).v;
+      if (!(v === v)) continue;
+      ctx.fillStyle = colourOf(v);
+      ctx.fillRect(x0(i), top, x0(i + 1) - x0(i), h);
+    }
+    ctx.globalAlpha = 1; ctx.fillStyle = P.text;
+    const marks = s ? s.changes : r.agg.flatMap(si => S[si].changes);
+    for (const c of marks) ctx.fillRect(x0(c.col) - 1, top - 1, 2, h + 2);
+  }
+}
+function drawStrip() {
+  const ctx = sizeCanvas($("stripc"), W, STRIP_H), mid = STRIP_H / 2;
+  let max = 1;
+  const up = colChanges.map(l => l.filter(c => c.pct > 0).length), down = colChanges.map(l => l.filter(c => c.pct < 0).length);
+  for (let i = 0; i < M; i++) max = Math.max(max, up[i], down[i]);
+  const unit = (mid - 3) / max, bw = Math.max(2, x0(1) - x0(0));
+  ctx.fillStyle = P.line; ctx.fillRect(0, mid, W, 1);
+  for (let i = 0; i < M; i++) {
+    if (up[i]) { ctx.fillStyle = P.slow; ctx.fillRect(x0(i), mid - Math.max(3, up[i] * unit), bw, Math.max(3, up[i] * unit)); }
+    if (down[i]) { ctx.fillStyle = P.fast; ctx.fillRect(x0(i), mid + 1, bw, Math.max(3, down[i] * unit)); }
+  }
+  let html = "", last = -1e9, day = "";
+  for (let i = 0; i < M; i++) {
+    if (C[i].d !== day && i * cw - last > 52) { html += `<span style="left:${x0(i)}px">${fmtD(C[i].d)}</span>`; last = i * cw; }
+    day = C[i].d;
+  }
+  $("axis").innerHTML = html;
+}
+function drawLabels() {
+  let html = "";
+  rows.forEach((r, ri) => {
+    if (r.type === "group") html += `<div class="glab" style="top:${r.y}px" data-g="${esc(r.g.name)}" title="Click to ${r.collapsed ? "expand" : "collapse"}"><span class="caret">${r.collapsed ? "▸" : "▾"}</span>${esc(r.g.name)} <span class="cnt">${r.members.length}</span></div>`;
+    else { const s = S[r.si]; html += `<div class="slab${s.noisy ? " noisy" : ""}" id="lab${ri}" style="top:${r.y}px" title="${esc(full(s))}">${esc(short(s))}</div>`; }
+  });
+  const el = $("labels"); el.style.height = totalH + "px"; el.innerHTML = html;
+}
+function redraw(layout) {
+  if (layout) { buildRows(); drawLabels(); }
+  drawHeat(); drawStrip(); placePin(); renderDetail();
+}
+
+/* ---------- hover, tooltip, pin ---------- */
+const rowAt = y => rows.findIndex(r => y >= r.y && y < r.y + r.h && (r.type === "series" || r.collapsed));
+function target(ri, col) {            // the measurement under the pointer
+  if (ri < 0) return -1;
+  const r = rows[ri];
+  return r.type === "series" ? r.si : aggAt(r, col).si;
+}
+function showTip(html, ev) {
+  const t = $("tip"); t.innerHTML = html; t.style.display = "block";
+  const w = t.offsetWidth, h = t.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  t.style.left = Math.max(4, x) + "px"; t.style.top = Math.max(4, y) + "px";
+}
+const commitLine = c => `<b>${prLabel(c)}</b> ${esc(c.t)} <span class="m">· ${c.h.slice(0, 8)} · ${fmtD(c.d)}</span>`;
+function cellTip(si, col) {
+  const s = S[si], c = C[col], m = s.med[col];
+  let h = commitLine(c) + `<br><span class="m">${esc(s.b)}</span><br>${esc(full(s))}${s.noisy ? ' <span class="m">(goes up and down)</span>' : ""}<br>`;
+  if (m == null) return h + '<span class="m">not measured</span>';
+  h += `<span class="sw" style="background:${colourOf(val(si, col))}"></span><b>${fmtT(m)}</b> <span class="m">median, ${fmtT(s.lo[col])} – ${fmtT(s.hi[col])}</span>`;
+  h += `<br>${fmtP(pctOf(s.rb[col]))} <span class="m">against its first runs</span>`;
+  if (s.rp[col] === s.rp[col]) h += `<br>${fmtP(pctOf(s.rp[col]))} <span class="m">against the 5 runs before</span>`;
+  const ch = s.changes.find(x => x.col === col);
+  if (ch) h += `<br><b>Changed for good here: ${fmtP(ch.pct)}</b>`;
+  return h;
+}
+let litLabel = null;
+function setHover(ri, col, ev) {
+  const colhl = $("colhl"), rowhl = $("rowhl");
+  if (litLabel) { litLabel.classList.remove("on"); litLabel = null; }
+  if (col == null) { colhl.style.display = rowhl.style.display = "none"; $("tip").style.display = "none"; state.hov = null; renderDetail(); return; }
+  colhl.style.display = "block"; colhl.style.left = x0(col) - 1 + "px"; colhl.style.width = x0(col + 1) - x0(col) + 2 + "px";
+  const si = target(ri, col);
+  if (ri >= 0) { const r = rows[ri]; rowhl.style.display = "block"; rowhl.style.top = r.y - 1 + "px"; rowhl.style.height = r.h + 1 + "px";
+    litLabel = $("lab" + ri); if (litLabel) litLabel.classList.add("on"); }
+  else rowhl.style.display = "none";
+  state.hov = { si, col };
+  if (si >= 0) showTip(cellTip(si, col), ev); else $("tip").style.display = "none";
+  renderDetail();
+}
+function placePin() {
+  const p = $("pincol");
+  if (!state.pin) { p.style.display = "none"; return; }
+  p.style.display = "block"; p.style.left = x0(state.pin.col) + (x0(state.pin.col + 1) - x0(state.pin.col)) / 2 + "px";
+}
+function pin(si, col) { state.pin = { si, col }; placePin(); renderDetail(); }
+const colAt = (ev, el) => Math.max(0, Math.min(M - 1, Math.floor((ev.clientX - el.getBoundingClientRect().left) / cw)));
+$("plot").addEventListener("mousemove", ev => {
+  const col = colAt(ev, $("plot")); setHover(rowAt(ev.clientY - $("plot").getBoundingClientRect().top), col, ev);
+});
+$("plot").addEventListener("mouseleave", () => setHover(-1, null));
+$("plot").addEventListener("click", ev => {
+  const col = colAt(ev, $("plot")), si = target(rowAt(ev.clientY - $("plot").getBoundingClientRect().top), col);
+  if (si >= 0) pin(si, col);
+});
+$("stripwrap").addEventListener("mousemove", ev => {
+  const col = colAt(ev, $("stripwrap")), list = colChanges[col];
+  setHover(-1, col, ev);
+  let h = commitLine(C[col]);
+  if (!list.length) h += '<br><span class="m">no measurement changed for good</span>';
+  else {
+    const sorted = [...list].sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct));
+    h += sorted.slice(0, 8).map(c => `<br><span class="sw" style="background:${c.pct > 0 ? P.slow : P.fast}"></span>${fmtP(c.pct)} ${esc(full(S[c.s]))}`).join("");
+    if (sorted.length > 8) h += `<br><span class="m">and ${sorted.length - 8} more</span>`;
+  }
+  showTip(h, ev);
+});
+$("stripwrap").addEventListener("mouseleave", () => setHover(-1, null));
+$("stripwrap").addEventListener("click", ev => {
+  const col = colAt(ev, $("stripwrap")), list = colChanges[col];
+  if (list.length) pin([...list].sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct))[0].s, col);
+});
+$("labels").addEventListener("click", ev => {
+  const g = ev.target.closest(".glab"); if (!g) return;
+  const n = g.dataset.g; state.collapsed.has(n) ? state.collapsed.delete(n) : state.collapsed.add(n);
+  syncCollapse(); redraw(true);
+});
+
+/* ---------- the measurement over time ---------- */
+let shown = -1;
+function renderDetail() {
+  const cur = state.hov && state.hov.si >= 0 ? state.hov : state.pin;
+  const svg = $("dsvg");
+  if (!cur) { return; }
+  const s = S[cur.si], col = state.hov ? state.hov.col : cur.col, LW = $("labels").offsetWidth, H = 150, top = 10, bot = 16;
+  if (shown !== cur.si || svg.dataset.w !== String(W)) {
+    shown = cur.si; svg.dataset.w = String(W);
+    const vals = s.idx.map(i => s.med[i]);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = (hi - lo || hi * 0.02) * 0.12; lo -= pad; hi += pad;
+    const y = v => top + (hi - v) / (hi - lo) * (H - top - bot), x = i => LW + (i + 0.5) * cw;
+    s._y = y; s._x = x;
+    let band = "", back = "", line = "";
+    s.idx.forEach((i, k) => {
+      line += (k ? "L" : "M") + x(i).toFixed(1) + " " + y(s.med[i]).toFixed(1);
+      band += (k ? "L" : "M") + x(i).toFixed(1) + " " + y(Math.min(hi, s.hi[i] ?? s.med[i])).toFixed(1);
+      back = "L" + x(i).toFixed(1) + " " + y(Math.max(lo, s.lo[i] ?? s.med[i])).toFixed(1) + back;
+    });
+    let g = "";
+    for (let t = 0; t <= 2; t++) { const v = lo + (hi - lo) * (0.08 + 0.42 * t), yy = y(v).toFixed(1);
+      g += `<line x1="${LW}" x2="${LW + W}" y1="${yy}" y2="${yy}" stroke="${P.line}"/><text x="${LW - 8}" y="${+yy + 3}" text-anchor="end">${fmtT(v)}</text>`; }
+    const by = y(s.base).toFixed(1);
+    g += `<line x1="${LW}" x2="${LW + W}" y1="${by}" y2="${by}" stroke="${P.text2}" stroke-dasharray="3 3"/><text x="${LW + 4}" y="${+by - 4}">its first runs</text>`;
+    let marks = "";
+    for (const c of s.changes) marks += `<circle cx="${x(c.col).toFixed(1)}" cy="${y(s.med[c.col]).toFixed(1)}" r="5" fill="${c.pct > 0 ? P.slow : P.fast}" stroke="${P.bg}" stroke-width="2"/><text x="${x(c.col).toFixed(1)}" y="${Math.max(9, y(s.med[c.col]) - 9).toFixed(1)}" text-anchor="middle" style="fill:${P.text};font-weight:600">${fmtP(c.pct)}</text>`;
+    svg.setAttribute("viewBox", `0 0 ${LW + W} ${H}`); svg.setAttribute("preserveAspectRatio", "none");
+    svg.innerHTML = g + `<path d="${band}${back}Z" fill="${P.text2}" opacity=".12"/><path d="${line}" fill="none" stroke="${P.text}" stroke-width="1.6" stroke-linejoin="round"/>` + marks +
+      `<line id="dx" y1="${top}" y2="${H - bot}" stroke="${P.text2}"/><circle id="dd" r="4" fill="${P.text}" stroke="${P.bg}" stroke-width="2"/>`;
+    $("dtitle").innerHTML = `${esc(full(s))} <span class="m">· ${esc(s.b)}${s.noisy ? " · goes up and down" : ""}${state.pin && state.pin.si === cur.si ? " · pinned" : ""}</span>`;
+  }
+  const c = C[col], m = s.med[col], dx = $("dx"), dd = $("dd");
+  dx.setAttribute("x1", s._x(col)); dx.setAttribute("x2", s._x(col));
+  if (m != null) { dd.setAttribute("cx", s._x(col)); dd.setAttribute("cy", s._y(m)); dd.style.display = ""; } else dd.style.display = "none";
+  $("dinfo").innerHTML = `<b>${m != null ? fmtT(m) : "not measured"}</b>${m != null ? " (" + fmtP(pctOf(s.rb[col])) + ")" : ""} at <a href="${prLink(c)}" target="_blank" rel="noopener">${prLabel(c)}</a> · ${fmtD(c.d)} · <a href="${PERF + c.dir}" target="_blank" rel="noopener">run report</a>`;
+}
+
+/* ---------- table of the changes ---------- */
+function drawTable() {
+  const prs = new Set(allChanges.map(c => c.col)).size;
+  $("chsum").textContent = `Pull requests that changed performance: ${prs} commits, ${allChanges.length} changes of a measurement`;
+  let html = "", lastCol = -1;
+  allChanges.forEach((c, k) => {
+    const cm = C[c.col], s = S[c.s], first = c.col !== lastCol; lastCol = c.col;
+    html += `<tr data-k="${k}"><td>${first ? `<a href="${prLink(cm)}" target="_blank" rel="noopener">${prLabel(cm)}</a> <span style="color:var(--text2)">${esc(cm.t)}</span>` : ""}</td><td>${first ? cm.d : ""}</td><td>${esc(s.b)}</td><td>${esc(full(s))}</td><td class="num"><span class="sw" style="background:${c.pct > 0 ? "var(--slow)" : "var(--fast)"}"></span>${fmtP(c.pct)}</td></tr>`;
+  });
+  $("chbody").innerHTML = html;
+}
+$("chbody").addEventListener("click", ev => {
+  if (ev.target.closest("a")) return;
+  const tr = ev.target.closest("tr"); if (!tr) return;
+  const c = allChanges[+tr.dataset.k]; pin(c.s, c.col);
+});
+
+/* ---------- controls ---------- */
+function syncCollapse() { $("collapse").textContent = state.collapsed.size === groups.length ? "Expand all" : "Collapse all"; }
+function syncRange() { $("rangelab").textContent = `(±${state.range * 100}% and beyond)`; $("dimkey").style.display = state.noisy === "dim" ? "" : "none"; }
+document.querySelectorAll(".seg").forEach(seg => seg.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const k = seg.dataset.k; state[k] = k === "range" ? +b.dataset.v : b.dataset.v;
+  syncRange(); shown = -1; redraw(k === "noisy");
+}));
+$("collapse").addEventListener("click", () => {
+  if (state.collapsed.size === groups.length) state.collapsed.clear(); else groups.forEach(g => state.collapsed.add(g.name));
+  syncCollapse(); redraw(true);
+});
+window.addEventListener("resize", () => { shown = -1; redraw(false); });
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { theme(); shown = -1; redraw(false); });
+
+$("sub").textContent = `${S.length} measurements of ${groups.length} benchmarks over ${M} commits of master (${fmtD(C[0].d)} – ${fmtD(C[M - 1].d)}, ${C[M - 1].d.slice(0, 4)}) on ${D.nodes.join(", ")}. ` +
+  "Each row is a measurement, each column a commit in its order; the colour is the change of the median time, so a pull request that changed performance is a vertical edge. Lower is faster.";
+theme(); syncRange(); syncCollapse(); drawTable(); redraw(true);
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Build a single-page heatmap of the HPX performance history.
+
+Usage: build_heatmap.py <path to hpx-performance checkout> [--hpx <HPX clone>]
+                        [-o index.html]
+
+Reads timeline.csv (and, when present, the run directories' metadata.json for
+the commit subjects and timeline/README-timeline.md for the list of
+measurements whose level goes up and down) and writes one self-contained HTML
+page: a row per measurement, a column per master commit, coloured by the
+change of the median time. A run whose metadata.json is not on disk (a sparse
+checkout) gets its subject from the HPX clone given with --hpx, if any (only
+its commits are needed, for instance git clone --filter=tree:0 --bare).
+"""
+import argparse
+import csv
+import json
+import pathlib
+import re
+import subprocess
+
+HERE = pathlib.Path(__file__).resolve().parent
+
+
+def sig(x):
+    return float(f"{float(x):.5g}") if x not in ("", None) else None
+
+
+def hpx_subjects(hpx):
+    """The subjects of the commits of an HPX clone, by full hash."""
+    if hpx is None:
+        return {}
+    out = subprocess.run(
+        ["git", "-C", str(hpx), "log", "--all", "--format=%H%x09%s"],
+        check=True, capture_output=True, text=True,
+    ).stdout
+    return dict(line.split("\t", 1) for line in out.splitlines() if "\t" in line)
+
+
+def subject_of(repo, directory, commit, subjects):
+    try:
+        meta = json.loads((repo / directory / "metadata.json").read_text())
+        subject = meta["commit"]["subject"]
+    except (OSError, KeyError, ValueError):
+        subject = subjects.get(commit, "")
+    m = re.match(r"Merge pull request #\d+ from [^/]+/(.+)", subject)
+    return m.group(1) if m else subject
+
+
+def noisy_labels(repo):
+    """The measurements the timeline lists as going up and down."""
+    try:
+        text = (repo / "timeline" / "README-timeline.md").read_text()
+    except OSError:
+        return ""
+    m = re.search(r"level goes up and down[^:]*:(.*)", text)
+    return m.group(1) if m else ""
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("repo", type=pathlib.Path)
+    ap.add_argument("--hpx", type=pathlib.Path, help="HPX clone for the subjects")
+    ap.add_argument("-o", "--output", type=pathlib.Path, default=HERE / "index.html")
+    args = ap.parse_args()
+
+    with open(args.repo / "timeline.csv", newline="") as f:
+        rows = list(csv.DictReader(f))
+
+    runs = {}
+    for r in rows:
+        runs.setdefault(r["directory"], r)
+    ordered = sorted(
+        runs.values(), key=lambda r: (int(r["first_parent_count"]), r["run_started"])
+    )
+    col = {r["directory"]: i for i, r in enumerate(ordered)}
+    subjects = hpx_subjects(args.hpx)
+    commits = [
+        {
+            "h": r["commit"][:12],
+            "pr": r["pull_request"],
+            "d": r["commit_date"][:10],
+            "dir": r["directory"],
+            "t": subject_of(args.repo, r["directory"], r["commit"], subjects),
+        }
+        for r in ordered
+    ]
+
+    noisy = noisy_labels(args.repo)
+    series = {}
+    for r in rows:
+        key = (r["benchmark"], r["name"], r["executor"])
+        s = series.get(key)
+        if s is None:
+            label = f"{r['name']} ({r['executor']})"
+            s = series[key] = {
+                "b": r["benchmark"],
+                "n": r["name"],
+                "e": r["executor"],
+                "noisy": bool(
+                    re.search(r"(?:^|, )" + re.escape(label) + r"(?:,|\.|$)", noisy.strip())
+                ),
+                "med": [None] * len(commits),
+                "lo": [None] * len(commits),
+                "hi": [None] * len(commits),
+            }
+        i = col[r["directory"]]
+        s["med"][i] = sig(r["median"])
+        s["lo"][i] = sig(r["execution_median_min"])
+        s["hi"][i] = sig(r["execution_median_max"])
+
+    data = {
+        "nodes": sorted({r["node"] for r in rows}),
+        "commits": commits,
+        "series": sorted(series.values(), key=lambda s: s["b"]),
+    }
+    payload = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
+    template = (HERE / "template.html").read_text()
+    args.output.write_text(template.replace("/*DATA*/", payload))
+    print(
+        f"{args.output}: {len(data['series'])} measurements x {len(commits)} commits, "
+        f"{sum(s['noisy'] for s in data['series'])} marked as going up and down, "
+        f"{args.output.stat().st_size / 1e6:.1f} MB"
+    )
+
+
+if __name__ == "__main__":
+    main()
