@@ -10,7 +10,7 @@ Almost everything here is written by HPX's `.jenkins/lsu-perftests/upload_histor
 |---|---|
 | `<year>/<node>/<commit date>-<commit>-b<build>/` | one run: report, `metadata.json`, `summary.json`, `results.tar.gz`, comparison with the node's references (`upload_history.sh`) |
 | `runs.tsv` | the index of all runs, in the order they were added (`upload_history.sh`) |
-| `timeline.csv` | the medians of all measurements of all runs (`tools/perftests_ci/perftests_history.py`) |
+| `timeline-csv/` | the medians of all measurements of all runs, a file `<year>-<month>.csv` per month of the commit dates (`tools/perftests_ci/perftests_history.py`); it replaces `timeline.csv`, which the first upload with [#8368](https://github.com/TheHPXProject/hpx/pull/8368) splits into it |
 | `arguments.csv` | the arguments the benchmarks ran with: one row per benchmark and change of its settings, which hold from the row's commit on (`tools/perftests_ci/perftests_arguments.py`, from the HPX tree at the run's commit) |
 | `timeline/` | the graphs and one page per graph with its table of changes (`tools/perftests_ci/perftests_timeline.py`) |
 | `README.md`, `<year>/README.md` | the front page and the runs of each year (`upload_history.sh`) |
@@ -23,7 +23,7 @@ Kept by hand, and left alone by the uploads (they add all files on top of the cu
   - `patched-runs.tsv`, the list of those runs;
   - the change to `backfill.sh` that applied the patches;
   - the scripts that drove the backfills.
-- `heatmap/` and `.github/workflows/heatmap.yml`: the heatmap page of the history (a row per measurement, a column per master commit). The workflow builds it from `timeline.csv` with `heatmap/build_heatmap.py` and `heatmap/template.html` after every push to `main` and deploys it to GitHub Pages as the only file of the site (https://thehpxproject.github.io/hpx-performance/); the page itself is not committed. To change the page, change the template or the script.
+- `heatmap/` and `.github/workflows/heatmap.yml`: the heatmap page of the history (a row per measurement, a column per master commit). The workflow builds it from `timeline-csv/` (or `timeline.csv` before the split) with `heatmap/build_heatmap.py` and `heatmap/template.html` after every push to `main` and deploys it to GitHub Pages as the only file of the site (https://thehpxproject.github.io/hpx-performance/); the page itself is not committed. To change the page, change the template or the script.
 
 The history tools find runs only as `[0-9][0-9][0-9][0-9]/<node>/<run>/metadata.json`, so other top-level directories are safe.
 
@@ -39,7 +39,7 @@ The history tools find runs only as `[0-9][0-9][0-9][0-9]/<node>/<run>/metadata.
 
 - **Warmup patch:** 49 runs of commits before [#7985](https://github.com/TheHPXProject/hpx/pull/7985) were built with its warmup patch. The other 44 runs before #7985 were not. So the scheduler latency report before #7985 mixes two warmup settings. `backfill/patched-runs.tsv` says which runs had the patch.
 - **Build-fix patch:** the 10 runs from [#8167](https://github.com/TheHPXProject/hpx/pull/8167) up to [d743f131ca](https://github.com/TheHPXProject/hpx/commit/d743f131ca) were built with a patch that only makes them compile.
-- **`hpx::is_heap` (seq) before [#8186](https://github.com/TheHPXProject/hpx/pull/8186):** the benchmark measured nothing (the compiler optimized the work away, about 1.6 ns), so its 362 rows from before [c2f903f667](https://github.com/TheHPXProject/hpx/commit/c2f903f667) were removed from `timeline.csv` by hand. The runs still hold them in `summary.json`. Uploads only append to `timeline.csv`, so this lasts; if you rebuild it with `perftests_history.py`, remove those rows again (`benchmark_is_heap`, `hpx::is_heap`, `seq`, `first_parent_count` below 14509) before redrawing.
+- **`hpx::is_heap` (seq) before [#8186](https://github.com/TheHPXProject/hpx/pull/8186):** the benchmark measured nothing (the compiler optimized the work away, about 1.6 ns), so its 362 rows from before [c2f903f667](https://github.com/TheHPXProject/hpx/commit/c2f903f667) were removed from `timeline.csv` by hand (and so are not in `timeline-csv/` either). The runs still hold them in `summary.json`. Uploads only append to the time line, so this lasts; if you rebuild it with `perftests_history.py`, remove those rows again (`benchmark_is_heap`, `hpx::is_heap`, `seq`, `first_parent_count` below 14509) before redrawing.
 - **`arguments.csv`:** the runs don't record their arguments; they are read from the HPX tree at each run's commit (the CMake settings of the performance test and the default values of the benchmark's options). Its rows up to the run of [d9666c6e25](https://github.com/TheHPXProject/hpx/commit/d9666c6e25) were written by hand on December 3, 2026, from the whole history; uploads append the changes since. It shows the settings of the source, not those of a patch a run was built with (the warmup patch above gave 49 runs before [#7985](https://github.com/TheHPXProject/hpx/pull/7985) a warmup of 2 that the file lists only from #7985 on).
 - **Comparability:** runs are comparable only if they were built at a path of the same length as the Jenkins workspace (47 characters). HPX's backfill README explains why.
 
@@ -47,8 +47,8 @@ The history tools find runs only as `[0-9][0-9][0-9][0-9]/<node>/<run>/metadata.
 
 - **Size:** the full history is large (`.git` is about 800 MB). The uploads use shallow, blob-less, sparse clones. A clone with a sparse checkout (like the backfill's on rostam, `~/devel/perfhist/upload/data`) shows only some files on disk: read others with `git show main:<path>`, and stage new paths with `git add --sparse`.
 - **Rebuild or redraw:**
-  - `timeline.csv`: `perftests_history.py <clone> --output timeline.csv`.
-  - The graphs: `perftests_timeline.py timeline.csv timeline`.
+  - The time line: `perftests_history.py <clone> --split <empty directory>`, then replace `timeline-csv/` with it (`--split` appends to existing files).
+  - The graphs: `perftests_timeline.py timeline-csv timeline`.
   - Both scripts are in HPX's `tools/perftests_ci/`. Use the HPX tree at master, so the graphs are drawn as the job draws them.
 - **Committing:** sign off commits (`git commit -s`).
 - **Pushing:**

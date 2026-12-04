@@ -5,7 +5,7 @@
 # file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 
 # Builds the heatmap page of the performance history (heatmap/build_heatmap.py
-# with heatmap/template.html) from timeline.csv and deploys it to GitHub Pages
+# with heatmap/template.html) from the time line and deploys it to GitHub Pages
 # as the only file of the site. Runs after every push to main, so the page
 # follows the runs Jenkins and the backfills add; nothing generated is
 # committed. Needs Settings > Pages > Source set to "GitHub Actions".
@@ -37,6 +37,7 @@ jobs:
         with:
           sparse-checkout: |
             /timeline.csv
+            /timeline-csv/
             /arguments.csv
             /timeline/README-timeline.md
             /heatmap/

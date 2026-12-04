@@ -4,7 +4,8 @@
 Usage: build_heatmap.py <path to hpx-performance checkout> [--hpx <HPX clone>]
                         [-o index.html]
 
-Reads timeline.csv (and, when present, the run directories' metadata.json for
+Reads the time line, timeline-csv/<year>-<month>.csv (or timeline.csv, the
+single file it was split from) (and, when present, the run directories' metadata.json for
 the commit subjects, timeline/README-timeline.md for the list of
 measurements whose level goes up and down, and arguments.csv for the
 arguments the benchmarks ran with) and writes one self-contained HTML
@@ -102,8 +103,15 @@ def main():
     ap.add_argument("-o", "--output", type=pathlib.Path, default=HERE / "index.html")
     args = ap.parse_args()
 
-    with open(args.repo / "timeline.csv", newline="") as f:
-        rows = list(csv.DictReader(f))
+    # the time line, split by the month of the commit dates, or in a single
+    # file before the split
+    files = sorted((args.repo / "timeline-csv").glob("*.csv"))
+    if not files:
+        files = [args.repo / "timeline.csv"]
+    rows = []
+    for name in files:
+        with open(name, newline="") as f:
+            rows.extend(csv.DictReader(f))
 
     runs = {}
     for r in rows:
