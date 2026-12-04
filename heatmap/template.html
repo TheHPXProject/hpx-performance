@@ -107,6 +107,7 @@ tbody tr:hover { background: var(--surface2); }
       <button data-v="show">show</button><button data-v="dim" aria-pressed="true">dim</button><button data-v="hide">hide</button>
     </span>
   </div>
+  <label class="ctl"><input type="checkbox" id="recent"> Last 30 days only</label>
   <button class="btn" id="collapse">Collapse all</button>
 </div>
 
@@ -144,7 +145,10 @@ tbody tr:hover { background: var(--surface2); }
 <script>
 "use strict";
 const D = JSON.parse(document.getElementById("data").textContent);
-const C = D.commits, S = D.series, M = C.length, A = D.args || {};
+let C = D.commits, S = D.series, M = C.length, A = D.args || {};
+// ?recent shows only the commits of the last 30 days before the newest one;
+// the ratios and changes are still computed over the whole history
+const RECENT = new URLSearchParams(location.search).has("recent");
 // the arguments a benchmark ran with at a column (the last change at or before it)
 function argsAt(b, col) {
   let text = null;
@@ -196,6 +200,33 @@ S.forEach((s, si) => {
     i = j + 1;
   }
 });
+
+/* ---------- the last 30 days only ---------- */
+if (RECENT && M) {
+  const day = d => Date.parse(d.slice(0, 10) + "T00:00:00Z");
+  const from = day(C[M - 1].d) - 30 * 864e5;
+  let F = C.findIndex(c => day(c.d) >= from);
+  if (F < 0) F = 0;
+  C = C.slice(F);
+  S.forEach(s => {
+    for (const k of ["med", "lo", "hi"]) s[k] = s[k].slice(F);
+    s.rb = s.rb.slice(F); s.rp = s.rp.slice(F);
+    s.idx = s.idx.filter(i => i >= F).map(i => i - F);
+    s.changes = s.changes.filter(c => c.col >= F).map(c => ({ ...c, col: c.col - F }));
+  });
+  // the arguments: each change shifted, the one in effect at F starts the window
+  const shifted = {};
+  for (const [b, list] of Object.entries(A)) {
+    const out = [];
+    for (const [col, t] of list) {
+      if (col <= F) out[0] = [0, t];
+      else out.push([col - F, t]);
+    }
+    shifted[b] = out.filter(Boolean);
+  }
+  A = shifted;
+  M = C.length;
+}
 
 const groups = [];
 S.forEach((s, si) => {
@@ -465,6 +496,13 @@ document.querySelectorAll(".seg").forEach(seg => seg.addEventListener("click", e
   const k = seg.dataset.k; state[k] = k === "range" ? +b.dataset.v : b.dataset.v;
   syncRange(); shown = -1; redraw(k === "noisy");
 }));
+// the window is cut before the layout, so a change reloads the page with it
+$("recent").checked = RECENT;
+$("recent").addEventListener("change", ev => {
+  const q = new URLSearchParams(location.search);
+  if (ev.target.checked) q.set("recent", ""); else q.delete("recent");
+  location.search = q.toString().replace(/=(&|$)/g, "$1");
+});
 $("collapse").addEventListener("click", () => {
   if (state.collapsed.size === groups.length) state.collapsed.clear(); else groups.forEach(g => state.collapsed.add(g.name));
   syncCollapse(); redraw(true);
