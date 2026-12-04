@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "47021f27e7335526b23cb0dc5a6ada5b26fae0d1",
+    "parents": [
+      "4b9ff61159cba432879b5ef05379fbc03e36eb0f",
+      "78174304839d79f1a54b9304eafac457ad6e6895"
+    ],
+    "subject": "Merge pull request #8341 from shivansh023023/feature/p3552-phase3-with-error-and-env",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-03T11:22:46-06:00",
+    "committer_date": "2026-12-03T11:22:46-06:00",
+    "pull_request": 8341,
+    "first_parent_count": 14563
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-04T01:03:01Z",
+    "finished": "2026-12-04T01:36:40Z",
+    "recorded": "2026-12-04T01:36:40+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON"
+    ]
+  }
+}
