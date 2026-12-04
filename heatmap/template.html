@@ -107,7 +107,11 @@ tbody tr:hover { background: var(--surface2); }
       <button data-v="show">show</button><button data-v="dim" aria-pressed="true">dim</button><button data-v="hide">hide</button>
     </span>
   </div>
-  <label class="ctl"><input type="checkbox" id="recent"> Last 30 days only</label>
+  <div class="ctl">Commits
+    <span class="seg" id="recent">
+      <button data-v="all" aria-pressed="true">all</button><button data-v="recent" title="The commits of the 30 days before the newest one (the changes are still found over the whole history)">last 30 days</button>
+    </span>
+  </div>
   <button class="btn" id="collapse">Collapse all</button>
 </div>
 
@@ -490,17 +494,20 @@ $("chbody").addEventListener("click", ev => {
 /* ---------- controls ---------- */
 function syncCollapse() { $("collapse").textContent = state.collapsed.size === groups.length ? "Expand all" : "Collapse all"; }
 function syncRange() { $("rangelab").textContent = `(±${state.range * 100}% and beyond)`; $("dimkey").style.display = state.noisy === "dim" ? "" : "none"; }
-document.querySelectorAll(".seg").forEach(seg => seg.addEventListener("click", ev => {
+document.querySelectorAll(".seg[data-k]").forEach(seg => seg.addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b) return;
   seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
   const k = seg.dataset.k; state[k] = k === "range" ? +b.dataset.v : b.dataset.v;
   syncRange(); shown = -1; redraw(k === "noisy");
 }));
 // the window is cut before the layout, so a change reloads the page with it
-$("recent").checked = RECENT;
-$("recent").addEventListener("change", ev => {
+$("recent").querySelectorAll("button").forEach(b =>
+  b.setAttribute("aria-pressed", (b.dataset.v === "recent") === RECENT));
+$("recent").addEventListener("click", ev => {
+  const b = ev.target.closest("button");
+  if (!b || (b.dataset.v === "recent") === RECENT) return;
   const q = new URLSearchParams(location.search);
-  if (ev.target.checked) q.set("recent", ""); else q.delete("recent");
+  if (b.dataset.v === "recent") q.set("recent", ""); else q.delete("recent");
   location.search = q.toString().replace(/=(&|$)/g, "$1");
 });
 $("collapse").addEventListener("click", () => {

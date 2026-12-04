@@ -23,7 +23,7 @@ Kept by hand, and left alone by the uploads (they add all files on top of the cu
   - `patched-runs.tsv`, the list of those runs;
   - the change to `backfill.sh` that applied the patches;
   - the scripts that drove the backfills.
-- `heatmap/` and `.github/workflows/heatmap.yml`: the heatmap page of the history (a row per measurement, a column per master commit). The workflow builds it from `timeline-csv/` (or `timeline.csv` before the split) with `heatmap/build_heatmap.py` and `heatmap/template.html` after every push to `main` and deploys it to GitHub Pages as the only file of the site (https://thehpxproject.github.io/hpx-performance/); the page itself is not committed. The checkbox "Last 30 days only" reloads the page with `?recent`, which shows only the commits of the 30 days before the newest one (the changes are still found over the whole history). To change the page, change the template or the script.
+- `heatmap/` and `.github/workflows/heatmap.yml`: the heatmap page of the history (a row per measurement, a column per master commit). The workflow builds it from `timeline-csv/` (or `timeline.csv` before the split) with `heatmap/build_heatmap.py` and `heatmap/template.html` after every push to `main` and deploys it to GitHub Pages as the only file of the site (https://thehpxproject.github.io/hpx-performance/); the page itself is not committed. The control "Commits: last 30 days" reloads the page with `?recent`, which shows only the commits of the 30 days before the newest one (the changes are still found over the whole history). To change the page, change the template or the script.
 
 The history tools find runs only as `[0-9][0-9][0-9][0-9]/<node>/<run>/metadata.json`, so other top-level directories are safe.
 
