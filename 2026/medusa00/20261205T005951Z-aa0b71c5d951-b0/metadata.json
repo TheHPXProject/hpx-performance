@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "aa0b71c5d951aff7513d1d79f6a46217fa785d09",
+    "parents": [
+      "0e9039a83b0a19154bf1599151281eef6ba69e47",
+      "5c34f93f9e4d2617a3a00ee6f3e33f08c7809694"
+    ],
+    "subject": "Merge pull request #8346 from Izpiz06/cxx-module-std-core-base",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-04T18:59:51-06:00",
+    "committer_date": "2026-12-04T18:59:51-06:00",
+    "pull_request": 8346,
+    "first_parent_count": 14580
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-05T03:56:18Z",
+    "finished": "2026-12-05T04:29:02Z",
+    "recorded": "2026-12-05T04:29:02+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON"
+    ]
+  }
+}
