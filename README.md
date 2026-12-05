@@ -2,12 +2,12 @@
 
 The results of the performance tests of [HPX](https://github.com/TheHPXProject/hpx) for the commits of its master branch, measured by its Jenkins CI on the Rostam cluster at LSU (see `.jenkins/lsu-perftests` and `tools/perftests_ci` in the HPX repository). The graphs below show the median time of every measurement over the master commits in their order, labeled with their pull requests (or the commits without one), on a log scale of their age, so that the recent commits are spread out; lower is faster. Each graph links to a page with the table of the commits after which a median changed; the numbered commits are marked on the graph, and the ringed points are the medians that changed (red slower, green faster).
 
-The [heatmap](https://thehpxproject.github.io/hpx-performance/) shows all measurements over all master commits on one page, colored by the change of their median time. It is built from `timeline.csv` whenever it changes (`heatmap/` and `.github/workflows/heatmap.yml` of this repository).
+The [heatmap](https://thehpxproject.github.io/hpx-performance/) shows all measurements over all master commits on one page, colored by the change of their median time. It is built from `timeline-csv/` whenever it changes (`heatmap/` and `.github/workflows/heatmap.yml` of this repository).
 
 ## Layout
 
 - `<year>/<node>/<commit date>-<commit>-b<build>/`: one run, with its report (`README.md`), the commit, when and where the benchmarks ran and the configuration (`metadata.json`), the medians of all measurements (`summary.json`), the results of all benchmarks as measured (`results.tar.gz`), and the comparison with the references of the node.
-- `runs.tsv`: all runs. `timeline.csv`: the medians of all measurements of all runs, as written by `tools/perftests_ci/perftests_history.py`, which rebuilds it from the run directories. `timeline/`: the graphs below and the pages with their tables, written by `tools/perftests_ci/perftests_timeline.py`.
+- `runs.tsv`: all runs. `timeline-csv/`: the medians of all measurements of all runs, a file per month of the commit dates, as written by `tools/perftests_ci/perftests_history.py`, which rebuilds them from the run directories. `timeline/`: the graphs below and the pages with their tables, written by `tools/perftests_ci/perftests_timeline.py`.
 
 ## Runs
 
