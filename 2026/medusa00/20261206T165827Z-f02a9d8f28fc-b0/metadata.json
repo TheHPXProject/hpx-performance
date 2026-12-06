@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "f02a9d8f28fc1fa61ed49551a206cbfd8c3da603",
+    "parents": [
+      "8e049c74c5820c0f4b88176e80bd194bee595ba8",
+      "1c5f6b768742f5a784c39d9f2ebf31485f609ba4"
+    ],
+    "subject": "Merge pull request #8389 from praykaria31/fix/numa-balanced-pu-offset",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-06T10:58:27-06:00",
+    "committer_date": "2026-12-06T10:58:27-06:00",
+    "pull_request": 8389,
+    "first_parent_count": 14599
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-06T19:22:20Z",
+    "finished": "2026-12-06T19:51:10Z",
+    "recorded": "2026-12-06T19:51:10+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON"
+    ]
+  }
+}
