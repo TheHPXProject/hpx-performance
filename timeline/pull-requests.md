@@ -9,10 +9,8 @@ The commits after which a measurement changed for good since v2.0.0, and at leas
 | Pull request | Merged | Measurement | Change |
 | --- | --- | --- | --- |
 | [#8281](https://github.com/TheHPXProject/hpx/pull/8281) | [2026-12-09](../2026/medusa00/20261209T013805Z-93e9b7eb47be-b0/README.md) | hpx::util::extra_data::try_get (last added of 8) | +54% |
-| [#8389](https://github.com/TheHPXProject/hpx/pull/8389) | [2026-12-06](../2026/medusa00/20261206T165827Z-f02a9d8f28fc-b0/README.md) | hpx::small_vector (fxn:void(), 16) | +6% |
 | [#8370](https://github.com/TheHPXProject/hpx/pull/8370) | [2026-12-05](../2026/medusa00/20261205T004921Z-0a089f50ef23-b0/README.md) | hpx::merge (parallel_executor) | -18% |
 |  |  | hpx::merge (seq) | -6% |
-| [#8366](https://github.com/TheHPXProject/hpx/pull/8366) | [2026-12-04](../2026/medusa00/20261204T004659Z-a71e81605ac6-b0/README.md) | hpx::small_vector (fxn:void(), 16) | +6% |
 | [#8170](https://github.com/TheHPXProject/hpx/pull/8170) | [2026-11-23](../2026/medusa00/20261123T155346Z-30d07dfcd052-b0/README.md) | hpx::partial_sort, size: 1000, step: 1 (par) | +5% |
 | [#8137](https://github.com/TheHPXProject/hpx/pull/8137) | [2026-11-23](../2026/medusa00/20261123T153642Z-88df87fc49dd-b0/README.md) | hpx::small_vector (fxn:void(), 2) | -5% |
 | [#7815](https://github.com/TheHPXProject/hpx/pull/7815) | [2026-11-08](../2026/medusa00/20261108T210210Z-29e648ba019b-b0/README.md) | hpx::partial_sort, size: 1000, step: 1 (par) | -5% |
