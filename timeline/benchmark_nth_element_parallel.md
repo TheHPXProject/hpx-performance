@@ -16,6 +16,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+| 8 | [1153aeb5944b](../2026/medusa00/20261209T152934Z-1153aeb5944b-b0/README.md) | [#8434](https://github.com/TheHPXProject/hpx/pull/8434) | hpx::nth_element, size: 100000, step: 5000 (par) | +23% |
 |  | [178671aeafd5](../2026/medusa00/20261209T152909Z-178671aeafd5-b0/README.md) | [#8445](https://github.com/TheHPXProject/hpx/pull/8445) | hpx::nth_element, size: 100000, step: 5000 (par) | -19% |
 |  | [66f47a508048](../2026/medusa00/20261209T152804Z-66f47a508048-b0/README.md) | [#8415](https://github.com/TheHPXProject/hpx/pull/8415) | hpx::nth_element, size: 100000, step: 5000 (par) | +7% |
 |  | [7591c46ecd93](../2026/medusa00/20261209T152743Z-7591c46ecd93-b0/README.md) | [#8436](https://github.com/TheHPXProject/hpx/pull/8436) | hpx::nth_element, size: 100000, step: 5000 (par) | -7% |
@@ -58,7 +59,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 |  | [6330ba3663f5](../2026/medusa00/20261127T231927Z-6330ba3663f5-b0/README.md) | [#8227](https://github.com/TheHPXProject/hpx/pull/8227) | hpx::nth_element, size: 100000, step: 5000 (par) | -6% |
 |  | [45bccfd8e381](../2026/medusa00/20261127T231802Z-45bccfd8e381-b0/README.md) | [#8269](https://github.com/TheHPXProject/hpx/pull/8269) | hpx::nth_element, size: 100000, step: 5000 (par) | +5% |
 |  | [9a08d49f70f9](../2026/medusa00/20261127T231742Z-9a08d49f70f9-b0/README.md) | [#8247](https://github.com/TheHPXProject/hpx/pull/8247) | hpx::nth_element, size: 100000, step: 5000 (par) | -6% |
-| 8 | [8ef506472cc2](../2026/medusa00/20261127T231620Z-8ef506472cc2-b0/README.md) | [#8255](https://github.com/TheHPXProject/hpx/pull/8255) | hpx::nth_element, size: 100000, step: 5000 (par) | +21% |
+|  | [8ef506472cc2](../2026/medusa00/20261127T231620Z-8ef506472cc2-b0/README.md) | [#8255](https://github.com/TheHPXProject/hpx/pull/8255) | hpx::nth_element, size: 100000, step: 5000 (par) | +21% |
 |  | [46d04202c56c](../2026/medusa00/20261127T231415Z-46d04202c56c-b0/README.md) | [#8233](https://github.com/TheHPXProject/hpx/pull/8233) | hpx::nth_element, size: 100000, step: 5000 (par) | -18% |
 |  | [11d4e93012fa](../2026/medusa00/20261125T203826Z-11d4e93012fa-b0/README.md) | [#8226](https://github.com/TheHPXProject/hpx/pull/8226) | hpx::nth_element, size: 100000, step: 5000 (par) | +7% |
 |  | [da5e948b20fd](../2026/medusa00/20261125T203809Z-da5e948b20fd-b0/README.md) | [#8225](https://github.com/TheHPXProject/hpx/pull/8225) | hpx::nth_element, size: 100000, step: 5000 (par) | -7% |
