@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "08cb7e8cd4b2400d528aa39d668d41a595cd34dd",
+    "parents": [
+      "c9f42ccc39b8a5d6c665d3929d8e87a6d1d20971",
+      "d5f1ab42358070a89c638767d5e53b5b38f5dfeb"
+    ],
+    "subject": "Merge pull request #8454 from shivansh023023/fix/thread-pool-scheduler-bulk-range-shape",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-09T10:00:53-06:00",
+    "committer_date": "2026-12-09T10:00:53-06:00",
+    "pull_request": 8454,
+    "first_parent_count": 14645
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-10T01:17:10Z",
+    "finished": "2026-12-10T01:49:05Z",
+    "recorded": "2026-12-10T01:49:05+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON"
+    ]
+  }
+}
