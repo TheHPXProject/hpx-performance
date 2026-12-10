@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "ef9067e7850bf61d4c44ea04bc96e28718a9665f",
+    "parents": [
+      "f9ad76a72f58294d4ae75b94bbe48b5148e09405",
+      "e8fc01d1ba78f0073718c002bfcc6ff6f6840116"
+    ],
+    "subject": "Merge pull request #8402 from TheHPXProject/adaptive-spin-pr",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-09T16:15:55-06:00",
+    "committer_date": "2026-12-09T16:15:55-06:00",
+    "pull_request": 8402,
+    "first_parent_count": 14649
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-10T03:22:36Z",
+    "finished": "2026-12-10T03:29:08Z",
+    "recorded": "2026-12-10T03:29:08+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 274,
+    "failed_steps": [
+      "build",
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "foreach_report",
+      "transform_reduce_scaling",
+      "small_vector_benchmark",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "extra_data_benchmark",
+      "future_overhead_report",
+      "stream_report"
+    ],
+    "benchmarks": []
+  },
+  "configuration": {
+    "compiler": null,
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON"
+    ]
+  }
+}
