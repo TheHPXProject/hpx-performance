@@ -16,9 +16,10 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
-| 8 | [990343b6c1d4](../2026/medusa00/20261214T200951Z-990343b6c1d4-b0/README.md) | [#8546](https://github.com/TheHPXProject/hpx/pull/8546) | hpx::util::extra_data::get (new object) | -10% |
+| 8 | [62ec46c05ab6](../2026/medusa00/20261214T201025Z-62ec46c05ab6-b0/README.md) | [#8548](https://github.com/TheHPXProject/hpx/pull/8548) | hpx::util::extra_data::get (new object) | +10% |
+| 7 | [990343b6c1d4](../2026/medusa00/20261214T200951Z-990343b6c1d4-b0/README.md) | [#8546](https://github.com/TheHPXProject/hpx/pull/8546) | hpx::util::extra_data::get (new object) | -10% |
 |  | [e36b13bf215a](../2026/medusa00/20261214T010342Z-e36b13bf215a-b0/README.md) | [#8540](https://github.com/TheHPXProject/hpx/pull/8540) | hpx::util::extra_data::get (new object) | +7% |
-| 7 | [45c212dea0f6](../2026/medusa00/20261214T010028Z-45c212dea0f6-b0/README.md) | [#8529](https://github.com/TheHPXProject/hpx/pull/8529) | hpx::util::extra_data::get (new object) | -8% |
+|  | [45c212dea0f6](../2026/medusa00/20261214T010028Z-45c212dea0f6-b0/README.md) | [#8529](https://github.com/TheHPXProject/hpx/pull/8529) | hpx::util::extra_data::get (new object) | -8% |
 | 6 | [6c3e72180be0](../2026/medusa00/20261214T005835Z-6c3e72180be0-b0/README.md) | [#8552](https://github.com/TheHPXProject/hpx/pull/8552) | hpx::util::extra_data::get (new object) | +10% |
 |  | [cc536ab597a5](../2026/medusa00/20261212T234310Z-cc536ab597a5-b0/README.md) | [#8482](https://github.com/TheHPXProject/hpx/pull/8482) | hpx::util::extra_data::get (new object) | -8% |
 | 5 | [5d636bb7b41f](../2026/medusa00/20261212T234233Z-5d636bb7b41f-b0/README.md) | [#8505](https://github.com/TheHPXProject/hpx/pull/8505) | hpx::util::extra_data::get (new object) | +9% |
