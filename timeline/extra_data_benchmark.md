@@ -16,20 +16,21 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+| 8 | [8983d112e9d3](../2026/medusa00/20261215T155501Z-8983d112e9d3-b0/README.md) | [#8586](https://github.com/TheHPXProject/hpx/pull/8586) | hpx::util::extra_data::get (new object) | -9% |
 |  | [4338ef0c70c7](../2026/medusa00/20261214T205013Z-4338ef0c70c7-b0/README.md) | [#8493](https://github.com/TheHPXProject/hpx/pull/8493) | hpx::util::extra_data::get (new object) | +8% |
 |  | [0f1b1ffbad6e](../2026/medusa00/20261214T201124Z-0f1b1ffbad6e-b0/README.md) | [#8570](https://github.com/TheHPXProject/hpx/pull/8570) | hpx::util::extra_data::get (new object) | -7% |
-| 8 | [62ec46c05ab6](../2026/medusa00/20261214T201025Z-62ec46c05ab6-b0/README.md) | [#8548](https://github.com/TheHPXProject/hpx/pull/8548) | hpx::util::extra_data::get (new object) | +10% |
-| 7 | [990343b6c1d4](../2026/medusa00/20261214T200951Z-990343b6c1d4-b0/README.md) | [#8546](https://github.com/TheHPXProject/hpx/pull/8546) | hpx::util::extra_data::get (new object) | -10% |
+| 7 | [62ec46c05ab6](../2026/medusa00/20261214T201025Z-62ec46c05ab6-b0/README.md) | [#8548](https://github.com/TheHPXProject/hpx/pull/8548) | hpx::util::extra_data::get (new object) | +10% |
+| 6 | [990343b6c1d4](../2026/medusa00/20261214T200951Z-990343b6c1d4-b0/README.md) | [#8546](https://github.com/TheHPXProject/hpx/pull/8546) | hpx::util::extra_data::get (new object) | -10% |
 |  | [e36b13bf215a](../2026/medusa00/20261214T010342Z-e36b13bf215a-b0/README.md) | [#8540](https://github.com/TheHPXProject/hpx/pull/8540) | hpx::util::extra_data::get (new object) | +7% |
 |  | [45c212dea0f6](../2026/medusa00/20261214T010028Z-45c212dea0f6-b0/README.md) | [#8529](https://github.com/TheHPXProject/hpx/pull/8529) | hpx::util::extra_data::get (new object) | -8% |
-| 6 | [6c3e72180be0](../2026/medusa00/20261214T005835Z-6c3e72180be0-b0/README.md) | [#8552](https://github.com/TheHPXProject/hpx/pull/8552) | hpx::util::extra_data::get (new object) | +10% |
+| 5 | [6c3e72180be0](../2026/medusa00/20261214T005835Z-6c3e72180be0-b0/README.md) | [#8552](https://github.com/TheHPXProject/hpx/pull/8552) | hpx::util::extra_data::get (new object) | +10% |
 |  | [cc536ab597a5](../2026/medusa00/20261212T234310Z-cc536ab597a5-b0/README.md) | [#8482](https://github.com/TheHPXProject/hpx/pull/8482) | hpx::util::extra_data::get (new object) | -8% |
-| 5 | [5d636bb7b41f](../2026/medusa00/20261212T234233Z-5d636bb7b41f-b0/README.md) | [#8505](https://github.com/TheHPXProject/hpx/pull/8505) | hpx::util::extra_data::get (new object) | +9% |
+| 4 | [5d636bb7b41f](../2026/medusa00/20261212T234233Z-5d636bb7b41f-b0/README.md) | [#8505](https://github.com/TheHPXProject/hpx/pull/8505) | hpx::util::extra_data::get (new object) | +9% |
 |  | [8faec29ee7f4](../2026/medusa00/20261212T232755Z-8faec29ee7f4-b0/README.md) | [#8535](https://github.com/TheHPXProject/hpx/pull/8535) | hpx::util::extra_data::get (new object) | -8% |
 |  | [23eb76f877a2](../2026/medusa00/20261210T160959Z-23eb76f877a2-b0/README.md) | [#8471](https://github.com/TheHPXProject/hpx/pull/8471) | hpx::util::extra_data::get (new object) | -6% |
-| 4 | [19920738d54c](../2026/medusa00/20261210T160812Z-19920738d54c-b0/README.md) | [#8463](https://github.com/TheHPXProject/hpx/pull/8463) | hpx::util::extra_data::get (new object) | +11% |
+| 3 | [19920738d54c](../2026/medusa00/20261210T160812Z-19920738d54c-b0/README.md) | [#8463](https://github.com/TheHPXProject/hpx/pull/8463) | hpx::util::extra_data::get (new object) | +11% |
 |  | [dfb188ab3b2c](../2026/medusa00/20261209T021438Z-dfb188ab3b2c-b0/README.md) | [#8437](https://github.com/TheHPXProject/hpx/pull/8437) | hpx::util::extra_data::get (new object) | +8% |
-| 3 | [93e9b7eb47be](../2026/medusa00/20261209T013805Z-93e9b7eb47be-b0/README.md) | [#8281](https://github.com/TheHPXProject/hpx/pull/8281) | hpx::util::extra_data::try_get (last added of 8) | +54% |
+| 2 | [93e9b7eb47be](../2026/medusa00/20261209T013805Z-93e9b7eb47be-b0/README.md) | [#8281](https://github.com/TheHPXProject/hpx/pull/8281) | hpx::util::extra_data::try_get (last added of 8) | +54% |
 |  | [a4f0a8df78a7](../2026/medusa00/20261209T012314Z-a4f0a8df78a7-b0/README.md) | [#8433](https://github.com/TheHPXProject/hpx/pull/8433) | hpx::util::extra_data::get (new object) | -5% |
 |  | [4c38c4f156fb](../2026/medusa00/20261207T195041Z-4c38c4f156fb-b0/README.md) | [#8384](https://github.com/TheHPXProject/hpx/pull/8384) | hpx::util::extra_data::get (new object) | +7% |
 |  | [a03b50241e18](../2026/medusa00/20261205T220241Z-a03b50241e18-b0/README.md) | [#8376](https://github.com/TheHPXProject/hpx/pull/8376) | hpx::util::extra_data::get (new object) | +5% |
@@ -44,7 +45,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 |  | [bc4f22564c3e](../2026/medusa00/20261129T150208Z-bc4f22564c3e-b0/README.md) | [#8295](https://github.com/TheHPXProject/hpx/pull/8295) | hpx::util::extra_data::get (new object) | +8% |
 |  | [992b7aef3485](../2026/medusa00/20261127T231947Z-992b7aef3485-b0/README.md) | [#8210](https://github.com/TheHPXProject/hpx/pull/8210) | hpx::util::extra_data::get (new object) | +7% |
 |  | [637963332e85](../2026/medusa00/20261127T231714Z-637963332e85-b0/README.md) | [#8258](https://github.com/TheHPXProject/hpx/pull/8258) | hpx::util::extra_data::get (new object) | -5% |
-| 2 | [46d04202c56c](../2026/medusa00/20261127T231415Z-46d04202c56c-b0/README.md) | [#8233](https://github.com/TheHPXProject/hpx/pull/8233) | hpx::util::extra_data::get (new object) | +9% |
+|  | [46d04202c56c](../2026/medusa00/20261127T231415Z-46d04202c56c-b0/README.md) | [#8233](https://github.com/TheHPXProject/hpx/pull/8233) | hpx::util::extra_data::get (new object) | +9% |
 |  | [87d025243831](../2026/medusa00/20261127T224128Z-87d025243831-b0/README.md) | [#8259](https://github.com/TheHPXProject/hpx/pull/8259) | hpx::util::extra_data::get (new object) | -8% |
 |  | [da5e948b20fd](../2026/medusa00/20261125T203809Z-da5e948b20fd-b0/README.md) | [#8225](https://github.com/TheHPXProject/hpx/pull/8225) | hpx::util::extra_data::get (new object) | +6% |
 |  | [e1360906c80e](../2026/medusa00/20261125T203732Z-e1360906c80e-b0/README.md) | [#8223](https://github.com/TheHPXProject/hpx/pull/8223) | hpx::util::extra_data::get (new object) | -6% |
