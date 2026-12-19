@@ -22,3 +22,5 @@ The commits after which a measurement changed for good since v2.0.0, and at leas
 | [#7926](https://github.com/TheHPXProject/hpx/pull/7926) | [2026-10-31](../2026/medusa00/20261031T113857Z-4b2db341e39e-b0/README.md) | hpx::small_vector (int, 16) | -36% |
 |  |  | hpx::partial_sort, size: 1000, step: 1 (seq) | +5% |
 | [#7872](https://github.com/TheHPXProject/hpx/pull/7872) | [2026-10-27](../2026/medusa00/20261027T113128Z-d6cd9372b23e-b0/README.md) | future overhead - create_thread_hierarchical - latch (no-executor) | -7% |
+| [#7864](https://github.com/TheHPXProject/hpx/pull/7864) | [2026-10-26](../2026/medusa00/20261026T102649Z-ff9e673a5887-b0/README.md) | hpx::small_vector (fxn:void(), 4) | +5% |
+| [#7855](https://github.com/TheHPXProject/hpx/pull/7855) | [2026-10-25](../2026/medusa00/20261025T224744Z-04ee6268abd7-b0/README.md) | hpx::small_vector (fxn:void(), 4) | -5% |
