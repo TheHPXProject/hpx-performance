@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "3ac2a11ae2c0ad258fe09cf512041a97c3cae914",
+    "parents": [
+      "838d15bd702ce13c71ae69041b45006c3156bd39",
+      "4f61a74462e528fc561944fbeeeaf632608c10c3"
+    ],
+    "subject": "Merge pull request #8811 from TheHPXProject/fix-unreachable-peers-startup-name",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-20T13:05:47-06:00",
+    "committer_date": "2026-12-20T13:05:47-06:00",
+    "pull_request": 8811,
+    "first_parent_count": 14843
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-20T23:23:06Z",
+    "finished": "2026-12-20T23:53:18Z",
+    "recorded": "2026-12-20T23:53:18+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON"
+    ]
+  }
+}
