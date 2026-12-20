@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "459b5c7b82e1430350258286b531586de26eacc2",
+    "parents": [
+      "55cbc118b6393c927c6ef0a4adf5ae7d2b10770a",
+      "fb2cc3cdd51b185bf6e9232bddace1d1580a11db"
+    ],
+    "subject": "Merge pull request #8724 from TheHPXProject/supervision-registry-names-on-0",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-20T08:23:37-06:00",
+    "committer_date": "2026-12-20T08:23:37-06:00",
+    "pull_request": 8724,
+    "first_parent_count": 14839
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-20T21:16:31Z",
+    "finished": "2026-12-20T21:46:38Z",
+    "recorded": "2026-12-20T21:46:38+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON"
+    ]
+  }
+}
