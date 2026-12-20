@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "e7e279e74b38dcc2f57ae662d0c416d317af6605",
+    "parents": [
+      "93134cdab8f2a549da55ea4f1b703074551759a1",
+      "5035d0c6c82e4ec6d1cb0fb78d9193dc6157b36a"
+    ],
+    "subject": "Merge pull request #8721 from TheHPXProject/fix-disconnect-outstanding-calls",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-19T14:28:55-06:00",
+    "committer_date": "2026-12-19T14:28:55-06:00",
+    "pull_request": 8721,
+    "first_parent_count": 14809
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-20T06:09:25Z",
+    "finished": "2026-12-20T06:40:05Z",
+    "recorded": "2026-12-20T06:40:06+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON"
+    ]
+  }
+}
