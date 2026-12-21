@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "65d200cf21c7180d7afb3c5cfc4db6d108fb5187",
+    "parents": [
+      "47f10cc05d7d6c9b0de77534cb473c47d0e7abd9",
+      "afbef556502b667f5d893c46200b0b7ae1e6b1e6"
+    ],
+    "subject": "Merge pull request #8827 from TheHPXProject/fix-datapar-master-failures",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-21T06:12:26-06:00",
+    "committer_date": "2026-12-21T06:12:26-06:00",
+    "pull_request": 8827,
+    "first_parent_count": 14860
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-21T22:36:21Z",
+    "finished": "2026-12-21T23:06:41Z",
+    "recorded": "2026-12-21T23:06:41+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON"
+    ]
+  }
+}
