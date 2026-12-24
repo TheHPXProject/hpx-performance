@@ -16,6 +16,8 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+|  | [0968e59c82a8](../2026/medusa00/20261223T174231Z-0968e59c82a8-b0/README.md) | [#8605](https://github.com/TheHPXProject/hpx/pull/8605) | scheduler throughput - spawnself (parallel_executor) | -8% |
+|  |  |  | scheduler throughput - steal (parallel_executor) | -9% |
 |  | [47f10cc05d7d](../2026/medusa00/20261221T120158Z-47f10cc05d7d-b0/README.md) | [#8808](https://github.com/TheHPXProject/hpx/pull/8808) | scheduler throughput - spawnself (parallel_executor) | +8% |
 |  | [aec39884f331](../2026/medusa00/20261221T120101Z-aec39884f331-b0/README.md) | [#8740](https://github.com/TheHPXProject/hpx/pull/8740) | scheduler throughput - spawnself (parallel_executor) | -7% |
 |  | [00dede7f9518](../2026/medusa00/20261221T120038Z-00dede7f9518-b0/README.md) | [#8727](https://github.com/TheHPXProject/hpx/pull/8727) | scheduler throughput - spawnself (parallel_executor) | +6% |
