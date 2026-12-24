@@ -16,6 +16,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+|  | [b3456f5c8710](../2026/medusa00/20261224T151504Z-b3456f5c8710-b0/README.md) | [#8932](https://github.com/TheHPXProject/hpx/pull/8932) | hpx::partial_sort, size: 100000, step: 1000 (par) | -9% |
 |  | [aed2b435710b](../2026/medusa00/20261224T132855Z-aed2b435710b-b0/README.md) | [#8904](https://github.com/TheHPXProject/hpx/pull/8904) | hpx::partial_sort, size: 100000, step: 1000 (par) | -17% |
 | 8 | [84e15db00ed9](../2026/medusa00/20261224T125903Z-84e15db00ed9-b0/README.md) | [#8887](https://github.com/TheHPXProject/hpx/pull/8887) | hpx::partial_sort, size: 100000, step: 1000 (par) | +31% |
 |  | [10c8208ddafc](../2026/medusa00/20261224T125801Z-10c8208ddafc-b0/README.md) | [#8928](https://github.com/TheHPXProject/hpx/pull/8928) | hpx::partial_sort, size: 100000, step: 1000 (par) | -7% |
