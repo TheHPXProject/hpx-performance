@@ -4,6 +4,7 @@
 
 | Commit date | Commit | Pull request | Build | Node | Status |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-24T14:41:47Z | [41f7781b9ad3](medusa00/20261224T144147Z-41f7781b9ad3-b0/README.md) | [#8925](https://github.com/TheHPXProject/hpx/pull/8925) |  | medusa00 | passed |
 | 2026-12-24T13:28:55Z | [aed2b435710b](medusa00/20261224T132855Z-aed2b435710b-b0/README.md) | [#8904](https://github.com/TheHPXProject/hpx/pull/8904) |  | medusa00 | passed |
 | 2026-12-24T12:59:03Z | [84e15db00ed9](medusa00/20261224T125903Z-84e15db00ed9-b0/README.md) | [#8887](https://github.com/TheHPXProject/hpx/pull/8887) |  | medusa00 | passed |
 | 2026-12-24T12:58:01Z | [10c8208ddafc](medusa00/20261224T125801Z-10c8208ddafc-b0/README.md) | [#8928](https://github.com/TheHPXProject/hpx/pull/8928) |  | medusa00 | passed |
