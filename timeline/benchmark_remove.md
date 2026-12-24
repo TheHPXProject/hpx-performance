@@ -16,10 +16,13 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
-| 8 | [5e05b8078127](../2026/medusa00/20261221T184809Z-5e05b8078127-b0/README.md) | [#8806](https://github.com/TheHPXProject/hpx/pull/8806) | hpx::remove (par) | +16% |
+| 8 | [d26b95c7d00a](../2026/medusa00/20261224T144210Z-d26b95c7d00a-b0/README.md) | [#8912](https://github.com/TheHPXProject/hpx/pull/8912) | hpx::remove (par) | -19% |
+|  |  |  | hpx::remove (par_unseq) | -5% |
+|  |  |  | hpx::remove (seq) | +7% |
+| 7 | [5e05b8078127](../2026/medusa00/20261221T184809Z-5e05b8078127-b0/README.md) | [#8806](https://github.com/TheHPXProject/hpx/pull/8806) | hpx::remove (par) | +16% |
 |  |  |  | hpx::remove (par_unseq) | -13% |
 |  |  |  | hpx::remove (seq) | -6% |
-| 7 | [8141ffe2de0b](../2026/medusa00/20261219T203907Z-8141ffe2de0b-b0/README.md) | [#8557](https://github.com/TheHPXProject/hpx/pull/8557) | hpx::remove (par) | -14% |
+|  | [8141ffe2de0b](../2026/medusa00/20261219T203907Z-8141ffe2de0b-b0/README.md) | [#8557](https://github.com/TheHPXProject/hpx/pull/8557) | hpx::remove (par) | -14% |
 |  |  |  | hpx::remove (par_unseq) | +14% |
 |  |  |  | hpx::remove (seq) | +8% |
 |  | [9934656b5a5b](../2026/medusa00/20261219T203615Z-9934656b5a5b-b0/README.md) | [#8746](https://github.com/TheHPXProject/hpx/pull/8746) | hpx::remove (par_unseq) | -12% |
