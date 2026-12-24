@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "26a6120b5f42dec1288c7edc9aff069bd67cb1c4",
+    "parents": [
+      "11fd382c45f4fe7d3bc215a06f38f23c0cdae83f",
+      "e1f5b2eaa420f13fe47fbe5baa7d19da6bf1188d"
+    ],
+    "subject": "Merge pull request #8908 from harshitsaini17/fix/reject-zero-cores",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-23T19:34:58-06:00",
+    "committer_date": "2026-12-23T19:34:58-06:00",
+    "pull_request": 8908,
+    "first_parent_count": 14932
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-24T18:30:39Z",
+    "finished": "2026-12-24T19:00:52Z",
+    "recorded": "2026-12-24T19:00:52+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON"
+    ]
+  }
+}
