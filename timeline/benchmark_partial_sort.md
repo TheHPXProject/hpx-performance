@@ -16,6 +16,8 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+| 8 | [c79352f69c70](../2026/medusa00/20261225T020603Z-c79352f69c70-b0/README.md) | [#8960](https://github.com/TheHPXProject/hpx/pull/8960) | hpx::partial_sort, size: 1000, step: 1 (seq) | -6% |
+|  |  |  | hpx::partial_sort, size: 100000 (seq) | +65% |
 |  | [1c035f82433e](../2026/medusa00/20261225T020443Z-1c035f82433e-b0/README.md) | [#8927](https://github.com/TheHPXProject/hpx/pull/8927) | hpx::partial_sort, size: 100000 (seq) | -26% |
 |  | [1ab9de6687a3](../2026/medusa00/20261225T020252Z-1ab9de6687a3-b0/README.md) | [#8962](https://github.com/TheHPXProject/hpx/pull/8962) | hpx::partial_sort, size: 1000, step: 1 (seq) | +6% |
 |  |  |  | hpx::partial_sort, size: 100000 (seq) | -26% |
@@ -47,7 +49,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 |  | [0894cc707ddb](../2026/medusa00/20261224T012858Z-0894cc707ddb-b0/README.md) | [#8821](https://github.com/TheHPXProject/hpx/pull/8821) | hpx::partial_sort, size: 100000 (seq) | -7% |
 |  | [9ca6d5b1f3fe](../2026/medusa00/20261224T012613Z-9ca6d5b1f3fe-b0/README.md) | [#8647](https://github.com/TheHPXProject/hpx/pull/8647) | hpx::partial_sort, size: 100000 (seq) | +13% |
 |  | [2fb75ebfad19](../2026/medusa00/20261224T012427Z-2fb75ebfad19-b0/README.md) | [#8753](https://github.com/TheHPXProject/hpx/pull/8753) | hpx::partial_sort, size: 100000 (seq) | -18% |
-| 8 | [1e813168dfec](../2026/medusa00/20261224T011940Z-1e813168dfec-b0/README.md) | [#8695](https://github.com/TheHPXProject/hpx/pull/8695) | hpx::partial_sort, size: 100000 (seq) | +61% |
+|  | [1e813168dfec](../2026/medusa00/20261224T011940Z-1e813168dfec-b0/README.md) | [#8695](https://github.com/TheHPXProject/hpx/pull/8695) | hpx::partial_sort, size: 100000 (seq) | +61% |
 |  | [af59e08885eb](../2026/medusa00/20261224T011527Z-af59e08885eb-b0/README.md) | [#8667](https://github.com/TheHPXProject/hpx/pull/8667) | hpx::partial_sort, size: 100000 (seq) | -40% |
 |  | [0d6f85f36420](../2026/medusa00/20261224T011358Z-0d6f85f36420-b0/README.md) | [#8649](https://github.com/TheHPXProject/hpx/pull/8649) | hpx::partial_sort, size: 100000 (seq) | +20% |
 |  | [b6142339e555](../2026/medusa00/20261224T011238Z-b6142339e555-b0/README.md) | [#8382](https://github.com/TheHPXProject/hpx/pull/8382) | hpx::partial_sort, size: 100000 (seq) | -12% |
