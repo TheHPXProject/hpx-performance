@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "f02a8524b91d4ccfdcd828480e297142161f838a",
+    "parents": [
+      "f00f87de866aaba0ebae2046a800c44927a93e6d",
+      "e9c0b866e1cb1fe0f045980355c472936a4b183a"
+    ],
+    "subject": "Merge pull request #8747 from divyanshitalreja12/fix/tracy-build-tree-package-2-1",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-25T10:37:25-06:00",
+    "committer_date": "2026-12-25T10:37:25-06:00",
+    "pull_request": 8747,
+    "first_parent_count": 14964
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-25T18:11:07Z",
+    "finished": "2026-12-25T18:42:24Z",
+    "recorded": "2026-12-25T18:42:24+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON",
+      "-DHPX_WITH_JCC_ERRATUM_MITIGATION=ON"
+    ]
+  }
+}
