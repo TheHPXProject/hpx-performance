@@ -16,14 +16,21 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
-| 8 | [f99b0ffddeea](../2026/medusa00/20261224T225603Z-f99b0ffddeea-b0/README.md) | [#8948](https://github.com/TheHPXProject/hpx/pull/8948) | hpx::small_vector (int, 4) | +9% |
-| 7 | [d2417ba73bd3](../2026/medusa00/20261224T223734Z-d2417ba73bd3-b0/README.md) | [#8946](https://github.com/TheHPXProject/hpx/pull/8946) | hpx::small_vector (int, 1) | -8% |
+| 8 | [efb55b937284](../2026/medusa00/20261225T165210Z-efb55b937284-b0/README.md) | [#8773](https://github.com/TheHPXProject/hpx/pull/8773) | hpx::small_vector (fxn:void(), 1) | +8% |
+|  |  |  | hpx::small_vector (fxn:void(), 2) | +8% |
+|  |  |  | hpx::small_vector (fxn:void(), 8) | +10% |
+|  |  |  | hpx::small_vector (int, 16) | -56% |
+|  |  |  | hpx::small_vector (int, 2) | -12% |
+|  |  |  | hpx::small_vector (int, 4) | -32% |
+|  |  |  | hpx::small_vector (int, 8) | -26% |
+| 7 | [f99b0ffddeea](../2026/medusa00/20261224T225603Z-f99b0ffddeea-b0/README.md) | [#8948](https://github.com/TheHPXProject/hpx/pull/8948) | hpx::small_vector (int, 4) | +9% |
+| 6 | [d2417ba73bd3](../2026/medusa00/20261224T223734Z-d2417ba73bd3-b0/README.md) | [#8946](https://github.com/TheHPXProject/hpx/pull/8946) | hpx::small_vector (int, 1) | -8% |
 |  |  |  | hpx::small_vector (int, 16) | -22% |
 |  |  |  | hpx::small_vector (int, 2) | -7% |
 |  |  |  | hpx::small_vector (int, 4) | -6% |
 |  |  |  | hpx::small_vector (int, 8) | -16% |
 |  | [26a6120b5f42](../2026/medusa00/20261224T013458Z-26a6120b5f42-b0/README.md) | [#8908](https://github.com/TheHPXProject/hpx/pull/8908) | hpx::small_vector (fxn:void(), 8) | +7% |
-| 6 | [1e813168dfec](../2026/medusa00/20261224T011940Z-1e813168dfec-b0/README.md) | [#8695](https://github.com/TheHPXProject/hpx/pull/8695) | hpx::small_vector (fxn:void(), 1) | +6% |
+| 5 | [1e813168dfec](../2026/medusa00/20261224T011940Z-1e813168dfec-b0/README.md) | [#8695](https://github.com/TheHPXProject/hpx/pull/8695) | hpx::small_vector (fxn:void(), 1) | +6% |
 |  |  |  | hpx::small_vector (fxn:void(), 16) | +37% |
 |  |  |  | hpx::small_vector (fxn:void(), 4) | +8% |
 |  |  |  | hpx::small_vector (int, 1) | +13% |
@@ -32,8 +39,8 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 |  |  |  | hpx::small_vector (int, 4) | +41% |
 |  |  |  | hpx::small_vector (int, 8) | +45% |
 |  | [a4492a092e34](../2026/medusa00/20261223T182129Z-a4492a092e34-b0/README.md) | [#8840](https://github.com/TheHPXProject/hpx/pull/8840) | hpx::small_vector (fxn:void(), 4) | -5% |
-| 5 | [9a6999920983](../2026/medusa00/20261223T011830Z-9a6999920983-b0/README.md) | [#8894](https://github.com/TheHPXProject/hpx/pull/8894) | hpx::small_vector (fxn:void(), 4) | +7% |
-| 4 | [5e05b8078127](../2026/medusa00/20261221T184809Z-5e05b8078127-b0/README.md) | [#8806](https://github.com/TheHPXProject/hpx/pull/8806) | hpx::small_vector (fxn:void(), 16) | -6% |
+| 4 | [9a6999920983](../2026/medusa00/20261223T011830Z-9a6999920983-b0/README.md) | [#8894](https://github.com/TheHPXProject/hpx/pull/8894) | hpx::small_vector (fxn:void(), 4) | +7% |
+| 3 | [5e05b8078127](../2026/medusa00/20261221T184809Z-5e05b8078127-b0/README.md) | [#8806](https://github.com/TheHPXProject/hpx/pull/8806) | hpx::small_vector (fxn:void(), 16) | -6% |
 |  |  |  | hpx::small_vector (fxn:void(), 8) | +8% |
 |  |  |  | hpx::small_vector (int, 16) | +50% |
 |  |  |  | hpx::small_vector (int, 8) | +16% |
@@ -41,7 +48,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 |  | [d4e015836a7d](../2026/medusa00/20261220T003414Z-d4e015836a7d-b0/README.md) | [#8685](https://github.com/TheHPXProject/hpx/pull/8685) | hpx::small_vector (fxn:void(), 8) | -5% |
 |  | [62ec46c05ab6](../2026/medusa00/20261214T201025Z-62ec46c05ab6-b0/README.md) | [#8548](https://github.com/TheHPXProject/hpx/pull/8548) | hpx::small_vector (fxn:void(), 4) | +5% |
 |  | [23eb76f877a2](../2026/medusa00/20261210T160959Z-23eb76f877a2-b0/README.md) | [#8471](https://github.com/TheHPXProject/hpx/pull/8471) | hpx::small_vector (fxn:void(), 4) | +5% |
-| 3 | [93e9b7eb47be](../2026/medusa00/20261209T013805Z-93e9b7eb47be-b0/README.md) | [#8281](https://github.com/TheHPXProject/hpx/pull/8281) | hpx::small_vector (int, 8) | -8% |
+| 2 | [93e9b7eb47be](../2026/medusa00/20261209T013805Z-93e9b7eb47be-b0/README.md) | [#8281](https://github.com/TheHPXProject/hpx/pull/8281) | hpx::small_vector (int, 8) | -8% |
 |  | [f02a9d8f28fc](../2026/medusa00/20261206T165827Z-f02a9d8f28fc-b0/README.md) | [#8389](https://github.com/TheHPXProject/hpx/pull/8389) | hpx::small_vector (fxn:void(), 16) | +6% |
 |  | [0380ba0ed1d3](../2026/medusa00/20261205T010045Z-0380ba0ed1d3-b0/README.md) | [#8334](https://github.com/TheHPXProject/hpx/pull/8334) | hpx::small_vector (int, 8) | -5% |
 |  | [aa0b71c5d951](../2026/medusa00/20261205T005951Z-aa0b71c5d951-b0/README.md) | [#8346](https://github.com/TheHPXProject/hpx/pull/8346) | hpx::small_vector (int, 8) | +5% |
@@ -57,7 +64,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 |  | [7a9787bd7157](../2026/medusa00/20261125T202947Z-7a9787bd7157-b0/README.md) | [#8152](https://github.com/TheHPXProject/hpx/pull/8152) | hpx::small_vector (fxn:void(), 8) | -5% |
 |  | [3adb08ea34c9](../2026/medusa00/20261124T175751Z-3adb08ea34c9-b0/README.md) | [#8215](https://github.com/TheHPXProject/hpx/pull/8215) | hpx::small_vector (fxn:void(), 2) | +5% |
 |  | [88df87fc49dd](../2026/medusa00/20261123T153642Z-88df87fc49dd-b0/README.md) | [#8137](https://github.com/TheHPXProject/hpx/pull/8137) | hpx::small_vector (fxn:void(), 2) | -5% |
-| 2 | [efd0a39c12db](../2026/medusa00/20261122T221816Z-efd0a39c12db-b0/README.md) | [#8194](https://github.com/TheHPXProject/hpx/pull/8194) | hpx::small_vector (fxn:void(), 2) | +7% |
+|  | [efd0a39c12db](../2026/medusa00/20261122T221816Z-efd0a39c12db-b0/README.md) | [#8194](https://github.com/TheHPXProject/hpx/pull/8194) | hpx::small_vector (fxn:void(), 2) | +7% |
 |  | [4aa61cac50e2](../2026/medusa00/20261119T131655Z-4aa61cac50e2-b0/README.md) | [#7968](https://github.com/TheHPXProject/hpx/pull/7968) | hpx::small_vector (fxn:void(), 2) | +6% |
 |  | [4d190f95f1fe](../2026/medusa00/20261119T131631Z-4d190f95f1fe-b0/README.md) | [#8117](https://github.com/TheHPXProject/hpx/pull/8117) | hpx::small_vector (fxn:void(), 2) | -5% |
 | 1 | [4b2db341e39e](../2026/medusa00/20261031T113857Z-4b2db341e39e-b0/README.md) | [#7926](https://github.com/TheHPXProject/hpx/pull/7926) | hpx::small_vector (int, 16) | -34% |
