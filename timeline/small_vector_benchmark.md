@@ -16,6 +16,9 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+|  | [811bbfd4db7b](../2026/medusa00/20261226T155328Z-811bbfd4db7b-b0/README.md) | [#8930](https://github.com/TheHPXProject/hpx/pull/8930) | hpx::small_vector (fxn:void(), 1) | +5% |
+|  |  |  | hpx::small_vector (fxn:void(), 8) | +5% |
+|  |  |  | hpx::small_vector (int, 1) | -6% |
 |  | [116bf057f223](../2026/medusa00/20261226T154423Z-116bf057f223-b0/README.md) | [#8939](https://github.com/TheHPXProject/hpx/pull/8939) | hpx::small_vector (int, 1) | +6% |
 |  | [9bb265601040](../2026/medusa00/20261226T124008Z-9bb265601040-b0/README.md) | [#8998](https://github.com/TheHPXProject/hpx/pull/8998) | hpx::small_vector (fxn:void(), 8) | +5% |
 |  | [b16295664e8a](../2026/medusa00/20261226T123041Z-b16295664e8a-b0/README.md) | [#8968](https://github.com/TheHPXProject/hpx/pull/8968) | hpx::small_vector (fxn:void(), 8) | -5% |
