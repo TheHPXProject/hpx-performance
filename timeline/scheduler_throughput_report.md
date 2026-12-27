@@ -16,8 +16,9 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+| 8 | [8db16675545e](../2026/medusa00/20261226T160403Z-8db16675545e-b0/README.md) | [#8893](https://github.com/TheHPXProject/hpx/pull/8893) | scheduler throughput - steal (parallel_executor) | +49% |
 |  | [872efb3f3fba](../2026/medusa00/20261226T160303Z-872efb3f3fba-b0/README.md) | [#8843](https://github.com/TheHPXProject/hpx/pull/8843) | scheduler throughput - steal (parallel_executor) | -33% |
-| 8 | [84e15db00ed9](../2026/medusa00/20261224T125903Z-84e15db00ed9-b0/README.md) | [#8887](https://github.com/TheHPXProject/hpx/pull/8887) | scheduler throughput - steal (parallel_executor) | +58% |
+| 7 | [84e15db00ed9](../2026/medusa00/20261224T125903Z-84e15db00ed9-b0/README.md) | [#8887](https://github.com/TheHPXProject/hpx/pull/8887) | scheduler throughput - steal (parallel_executor) | +58% |
 |  | [0968e59c82a8](../2026/medusa00/20261223T174231Z-0968e59c82a8-b0/README.md) | [#8605](https://github.com/TheHPXProject/hpx/pull/8605) | scheduler throughput - spawnself (parallel_executor) | -8% |
 |  |  |  | scheduler throughput - steal (parallel_executor) | -9% |
 |  | [47f10cc05d7d](../2026/medusa00/20261221T120158Z-47f10cc05d7d-b0/README.md) | [#8808](https://github.com/TheHPXProject/hpx/pull/8808) | scheduler throughput - spawnself (parallel_executor) | +8% |
@@ -29,7 +30,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 |  | [95622d267bc4](../2026/medusa00/20261220T214131Z-95622d267bc4-b0/README.md) | [#8818](https://github.com/TheHPXProject/hpx/pull/8818) | scheduler throughput - spawnself (parallel_executor) | +7% |
 |  | [e71b2ce41940](../2026/medusa00/20261220T214114Z-e71b2ce41940-b0/README.md) | [#8816](https://github.com/TheHPXProject/hpx/pull/8816) | scheduler throughput - spawnself (parallel_executor) | -6% |
 |  | [bae95e5214a1](../2026/medusa00/20261215T224129Z-bae95e5214a1-b0/README.md) | [#8614](https://github.com/TheHPXProject/hpx/pull/8614) | scheduler throughput - steal (parallel_executor) | -26% |
-| 7 | [9dbecaebfc4e](../2026/medusa00/20261215T224049Z-9dbecaebfc4e-b0/README.md) | [#8616](https://github.com/TheHPXProject/hpx/pull/8616) | scheduler throughput - steal (parallel_executor) | +36% |
+| 6 | [9dbecaebfc4e](../2026/medusa00/20261215T224049Z-9dbecaebfc4e-b0/README.md) | [#8616](https://github.com/TheHPXProject/hpx/pull/8616) | scheduler throughput - steal (parallel_executor) | +36% |
 |  | [ea0b061288a3](../2026/medusa00/20261215T155311Z-ea0b061288a3-b0/README.md) | [#8567](https://github.com/TheHPXProject/hpx/pull/8567) | scheduler throughput - spawnself (parallel_executor) | -6% |
 |  | [cc536ab597a5](../2026/medusa00/20261212T234310Z-cc536ab597a5-b0/README.md) | [#8482](https://github.com/TheHPXProject/hpx/pull/8482) | scheduler throughput - spawnself (parallel_executor) | +7% |
 |  |  |  | scheduler throughput - steal (parallel_executor) | -26% |
@@ -37,7 +38,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 |  | [84063a3f03b2](../2026/medusa00/20261212T233956Z-84063a3f03b2-b0/README.md) | [#8442](https://github.com/TheHPXProject/hpx/pull/8442) | scheduler throughput - spawnself (parallel_executor) | -5% |
 |  | [09e9f8521354](../2026/medusa00/20261212T233908Z-09e9f8521354-b0/README.md) | [#8478](https://github.com/TheHPXProject/hpx/pull/8478) | scheduler throughput - spawnself (parallel_executor) | +7% |
 |  |  |  | scheduler throughput - steal (parallel_executor) | -27% |
-| 6 | [bb3b4d43f092](../2026/medusa00/20261212T233821Z-bb3b4d43f092-b0/README.md) | [#8421](https://github.com/TheHPXProject/hpx/pull/8421) | scheduler throughput - steal (parallel_executor) | +36% |
+| 5 | [bb3b4d43f092](../2026/medusa00/20261212T233821Z-bb3b4d43f092-b0/README.md) | [#8421](https://github.com/TheHPXProject/hpx/pull/8421) | scheduler throughput - steal (parallel_executor) | +36% |
 |  | [cb74de777465](../2026/medusa00/20261212T233541Z-cb74de777465-b0/README.md) | [#8464](https://github.com/TheHPXProject/hpx/pull/8464) | scheduler throughput - spawnself (parallel_executor) | -6% |
 |  | [8faec29ee7f4](../2026/medusa00/20261212T232755Z-8faec29ee7f4-b0/README.md) | [#8535](https://github.com/TheHPXProject/hpx/pull/8535) | scheduler throughput - steal (parallel_executor) | -18% |
 |  | [b5dc57b00254](../2026/medusa00/20261212T232400Z-b5dc57b00254-b0/README.md) | [#8498](https://github.com/TheHPXProject/hpx/pull/8498) | scheduler throughput - steal (parallel_executor) | +21% |
@@ -45,7 +46,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 |  | [a3dfc578fa26](../2026/medusa00/20261210T161131Z-a3dfc578fa26-b0/README.md) | [#8409](https://github.com/TheHPXProject/hpx/pull/8409) | scheduler throughput - spawnself (parallel_executor) | -6% |
 |  | [aae50da67e65](../2026/medusa00/20261210T161014Z-aae50da67e65-b0/README.md) | [#8472](https://github.com/TheHPXProject/hpx/pull/8472) | scheduler throughput - spawnself (parallel_executor) | +7% |
 |  | [c484a60badef](../2026/medusa00/20261210T160939Z-c484a60badef-b0/README.md) | [#8468](https://github.com/TheHPXProject/hpx/pull/8468) | scheduler throughput - steal (parallel_executor) | -26% |
-| 5 | [bd599f3de378](../2026/medusa00/20261210T160918Z-bd599f3de378-b0/README.md) | [#8465](https://github.com/TheHPXProject/hpx/pull/8465) | scheduler throughput - steal (parallel_executor) | +35% |
+|  | [bd599f3de378](../2026/medusa00/20261210T160918Z-bd599f3de378-b0/README.md) | [#8465](https://github.com/TheHPXProject/hpx/pull/8465) | scheduler throughput - steal (parallel_executor) | +35% |
 |  | [cafd1273291a](../2026/medusa00/20261210T160900Z-cafd1273291a-b0/README.md) | [#8467](https://github.com/TheHPXProject/hpx/pull/8467) | scheduler throughput - steal (parallel_executor) | -25% |
 |  | [15299780db74](../2026/medusa00/20261210T160831Z-15299780db74-b0/README.md) | [#8466](https://github.com/TheHPXProject/hpx/pull/8466) | scheduler throughput - spawnself (parallel_executor) | -7% |
 |  |  |  | scheduler throughput - steal (parallel_executor) | +34% |
