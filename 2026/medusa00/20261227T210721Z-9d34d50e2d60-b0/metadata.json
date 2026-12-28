@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "9d34d50e2d60c33f3169756364650fb7405ef8cc",
+    "parents": [
+      "a13fb5b6f5836151b51985677cff5aa27e447c48",
+      "1c266257747e73312d58dfeb594866b253fdf7fa"
+    ],
+    "subject": "Merge pull request #8844 from divyanshitalreja12/feature/constexpr-distribution-policies-8805",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-27T15:07:21-06:00",
+    "committer_date": "2026-12-27T15:07:21-06:00",
+    "pull_request": 8844,
+    "first_parent_count": 15041
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-28T04:02:54Z",
+    "finished": "2026-12-28T04:34:11Z",
+    "recorded": "2026-12-28T04:34:11+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON",
+      "-DHPX_WITH_JCC_ERRATUM_MITIGATION=ON"
+    ]
+  }
+}
