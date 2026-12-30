@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "8b0d2d3d8bd3b087b4672f1c2887241e717f20e9",
+    "parents": [
+      "197e4bb78ce50885ed00fe868f226d456a77f202",
+      "324f073a57488cf4c4e858d5a210700be7b20960"
+    ],
+    "subject": "Merge pull request #9147 from TheHPXProject/tracy-zones-on-fibers",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-29T22:40:56-06:00",
+    "committer_date": "2026-12-29T22:40:56-06:00",
+    "pull_request": 9147,
+    "first_parent_count": 15110
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-30T06:16:02Z",
+    "finished": "2026-12-30T06:49:49Z",
+    "recorded": "2026-12-30T06:49:49+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON",
+      "-DHPX_WITH_JCC_ERRATUM_MITIGATION=ON"
+    ]
+  }
+}
