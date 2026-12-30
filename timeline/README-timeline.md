@@ -91,7 +91,7 @@ The commits after which a measurement changed for good since v2.0.0, and at leas
 
 ### future_overhead_report
 
-[![future_overhead_report](future_overhead_report.svg "Ran with 4 threads, 50 executions, futures=207270 delay-iterations=0 test_count=40 info=no-info test-all, --hpx:ini=hpx.thread_queue.init_threads_count=100")](future_overhead_report.md)
+[![future_overhead_report](future_overhead_report.svg "Ran with 4 threads, 50 executions, futures=207270 delay-iterations=0 test_count=40 info=no-info, --hpx:ini=hpx.thread_queue.init_threads_count=100; before #9126: 4 threads, 50 executions, futures=207270 delay-iterations=0 test_count=40 info=no-info test-all, --hpx:ini=hpx.thread_queue.init_threads_count=100")](future_overhead_report.md)
 
 [The changes of future_overhead_report](future_overhead_report.md)
 
