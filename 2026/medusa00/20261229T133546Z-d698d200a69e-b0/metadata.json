@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "d698d200a69e1835a5a3b781ec083ad7ee02db82",
+    "parents": [
+      "24e1a16ae801ac66a6d3d80ec2be63c8a67d62c0",
+      "b8963a19011032a5aa4219277f0bf57823c5284c"
+    ],
+    "subject": "Merge pull request #8977 from AnnaLena77/tracing-parcel-events",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-29T07:35:46-06:00",
+    "committer_date": "2026-12-29T07:35:46-06:00",
+    "pull_request": 8977,
+    "first_parent_count": 15101
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-30T01:26:08Z",
+    "finished": "2026-12-30T01:59:35Z",
+    "recorded": "2026-12-30T01:59:36+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON",
+      "-DHPX_WITH_JCC_ERRATUM_MITIGATION=ON"
+    ]
+  }
+}
