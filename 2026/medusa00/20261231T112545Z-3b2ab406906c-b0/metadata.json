@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "3b2ab406906c47f2d49fcf8568756f1a36d15b61",
+    "parents": [
+      "52cdde9d5496cf3bd1e5497baf65dd32bb5e04f9",
+      "e6855fd8b38671900ada1d8c7fbd4d371a431265"
+    ],
+    "subject": "Merge pull request #9193 from TheHPXProject/reduce-deterministic-datapar",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-31T05:25:45-06:00",
+    "committer_date": "2026-12-31T05:25:45-06:00",
+    "pull_request": 9193,
+    "first_parent_count": 15150
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-31T23:03:40Z",
+    "finished": "2026-12-31T23:34:56Z",
+    "recorded": "2026-12-31T23:34:57+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON",
+      "-DHPX_WITH_JCC_ERRATUM_MITIGATION=ON"
+    ]
+  }
+}
