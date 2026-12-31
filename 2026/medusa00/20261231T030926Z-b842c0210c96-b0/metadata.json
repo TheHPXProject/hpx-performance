@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "b842c0210c96cb8306a4de5cae15413ed314fe9e",
+    "parents": [
+      "9f3eb4fd5c87ce068974454b5c0928f6c0b1b5b3",
+      "44e4137fe2bfad72f196b0f58d0f360587e56318"
+    ],
+    "subject": "Merge pull request #9181 from TheHPXProject/power-sensor-counter",
+    "author": "Hartmut Kaiser",
+    "author_date": "2026-12-30T21:09:26-06:00",
+    "committer_date": "2026-12-30T21:09:26-06:00",
+    "pull_request": 9181,
+    "first_parent_count": 15146
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2026-12-31T20:58:18Z",
+    "finished": "2026-12-31T21:28:34Z",
+    "recorded": "2026-12-31T21:28:34+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON",
+      "-DHPX_WITH_JCC_ERRATUM_MITIGATION=ON"
+    ]
+  }
+}
