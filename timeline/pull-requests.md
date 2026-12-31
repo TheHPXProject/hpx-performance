@@ -8,6 +8,7 @@ The commits after which a measurement changed for good since v2.0.0, and at leas
 
 | Pull request | Merged | Measurement | Change |
 | --- | --- | --- | --- |
+| [#9165](https://github.com/TheHPXProject/hpx/pull/9165) | [2026-12-30](../2026/medusa00/20261230T193759Z-374934c39ea1-b0/README.md) | hpx::nth_element, size: 1000, step: 1 (par) | -74% |
 | [#9155](https://github.com/TheHPXProject/hpx/pull/9155) | [2026-12-30](../2026/medusa00/20261230T181419Z-be89ef9b5e60-b0/README.md) | hpx::partial_sort, size: 1000, step: 1 (seq) | -5% |
 | [#8773](https://github.com/TheHPXProject/hpx/pull/8773) | [2026-12-25](../2026/medusa00/20261225T165210Z-efb55b937284-b0/README.md) | hpx::small_vector (fxn:void(), 2) | +8% |
 | [#8946](https://github.com/TheHPXProject/hpx/pull/8946) | [2026-12-24](../2026/medusa00/20261224T223734Z-d2417ba73bd3-b0/README.md) | transform_reduce_old (par) | -40% |
