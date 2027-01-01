@@ -16,6 +16,8 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 
 | # | Commit | Pull request | Measurement | Change |
 | --- | --- | --- | --- | --- |
+| 8 | [170a6a7d396c](../2026/medusa00/20261231T112736Z-170a6a7d396c-b0/README.md) | [#9191](https://github.com/TheHPXProject/hpx/pull/9191) | hpx::inplace_merge (par) | -76% |
+|  |  |  | hpx::inplace_merge (par_unseq) | -76% |
 |  | [773fe86ae54a](../2026/medusa00/20261228T194530Z-773fe86ae54a-b0/README.md) | [#9069](https://github.com/TheHPXProject/hpx/pull/9069) | hpx::inplace_merge (par) | +5% |
 |  |  |  | hpx::inplace_merge (par_unseq) | +5% |
 |  | [7d12f6e7b61e](../2026/medusa00/20261225T165715Z-7d12f6e7b61e-b0/README.md) | [#8943](https://github.com/TheHPXProject/hpx/pull/8943) | hpx::inplace_merge (par) | +5% |
@@ -33,7 +35,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 |  |  |  | hpx::inplace_merge (par_unseq) | +6% |
 |  | [93bcc44d31d9](../2026/medusa00/20261214T201442Z-93bcc44d31d9-b0/README.md) | [#8508](https://github.com/TheHPXProject/hpx/pull/8508) | hpx::inplace_merge (par) | -5% |
 |  |  |  | hpx::inplace_merge (par_unseq) | -6% |
-| 8 | [256f2068a6d2](../2026/medusa00/20261209T014236Z-256f2068a6d2-b0/README.md) | [#8444](https://github.com/TheHPXProject/hpx/pull/8444) | hpx::inplace_merge (par) | +23% |
+| 7 | [256f2068a6d2](../2026/medusa00/20261209T014236Z-256f2068a6d2-b0/README.md) | [#8444](https://github.com/TheHPXProject/hpx/pull/8444) | hpx::inplace_merge (par) | +23% |
 |  |  |  | hpx::inplace_merge (par_unseq) | +57% |
 |  | [e446ed5b129b](../2026/medusa00/20261209T013003Z-e446ed5b129b-b0/README.md) | [#8397](https://github.com/TheHPXProject/hpx/pull/8397) | hpx::inplace_merge (par) | +13% |
 |  | [4dac2d4b17d1](../2026/medusa00/20261209T012419Z-4dac2d4b17d1-b0/README.md) | [#8430](https://github.com/TheHPXProject/hpx/pull/8430) | hpx::inplace_merge (par) | -7% |
@@ -41,7 +43,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 |  | [9ffaafe2f5f6](../2026/medusa00/20261204T033819Z-9ffaafe2f5f6-b0/README.md) | [#8369](https://github.com/TheHPXProject/hpx/pull/8369) | hpx::inplace_merge (par) | +12% |
 |  | [8202d2ba7d6b](../2026/medusa00/20261204T004715Z-8202d2ba7d6b-b0/README.md) | [#8367](https://github.com/TheHPXProject/hpx/pull/8367) | hpx::inplace_merge (par) | +10% |
 |  | [a71e81605ac6](../2026/medusa00/20261204T004659Z-a71e81605ac6-b0/README.md) | [#8366](https://github.com/TheHPXProject/hpx/pull/8366) | hpx::inplace_merge (par) | -14% |
-| 7 | [1c2b412852dd](../2026/medusa00/20261130T204922Z-1c2b412852dd-b0/README.md) | [#8321](https://github.com/TheHPXProject/hpx/pull/8321) | hpx::inplace_merge (par) | +23% |
+| 6 | [1c2b412852dd](../2026/medusa00/20261130T204922Z-1c2b412852dd-b0/README.md) | [#8321](https://github.com/TheHPXProject/hpx/pull/8321) | hpx::inplace_merge (par) | +23% |
 |  |  |  | hpx::inplace_merge (par_unseq) | -37% |
 |  | [27c28e2304e5](../2026/medusa00/20261130T204852Z-27c28e2304e5-b0/README.md) | [#8316](https://github.com/TheHPXProject/hpx/pull/8316) | hpx::inplace_merge (par) | +5% |
 |  | [17a34e3d16f4](../2026/medusa00/20261130T204825Z-17a34e3d16f4-b0/README.md) | [#8294](https://github.com/TheHPXProject/hpx/pull/8294) | hpx::inplace_merge (par_unseq) | +9% |
@@ -50,7 +52,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 |  | [39ace07f82a3](../2026/medusa00/20261130T152116Z-39ace07f82a3-b0/README.md) | [#8313](https://github.com/TheHPXProject/hpx/pull/8313) | hpx::inplace_merge (par_unseq) | -6% |
 |  | [fb35b439dddb](../2026/medusa00/20261130T145915Z-fb35b439dddb-b0/README.md) | [#8297](https://github.com/TheHPXProject/hpx/pull/8297) | hpx::inplace_merge (par_unseq) | +7% |
 |  | [9e77e434a56d](../2026/medusa00/20261130T124229Z-9e77e434a56d-b0/README.md) | [#8315](https://github.com/TheHPXProject/hpx/pull/8315) | hpx::inplace_merge (par_unseq) | -5% |
-| 6 | [921a8b4180d5](../2026/medusa00/20261130T010844Z-921a8b4180d5-b0/README.md) | [#8270](https://github.com/TheHPXProject/hpx/pull/8270) | hpx::inplace_merge (par) | -17% |
+| 5 | [921a8b4180d5](../2026/medusa00/20261130T010844Z-921a8b4180d5-b0/README.md) | [#8270](https://github.com/TheHPXProject/hpx/pull/8270) | hpx::inplace_merge (par) | -17% |
 |  |  |  | hpx::inplace_merge (par_unseq) | +56% |
 |  | [8f95cf62449b](../2026/medusa00/20261130T010642Z-8f95cf62449b-b0/README.md) | [#8292](https://github.com/TheHPXProject/hpx/pull/8292) | hpx::inplace_merge (par) | -9% |
 |  | [35a782573a19](../2026/medusa00/20261130T010539Z-35a782573a19-b0/README.md) | [#8291](https://github.com/TheHPXProject/hpx/pull/8291) | hpx::inplace_merge (par) | +8% |
@@ -78,7 +80,7 @@ Medians that moved by more than 5% against the median of up to 3 runs before it,
 |  | [da5e948b20fd](../2026/medusa00/20261125T203809Z-da5e948b20fd-b0/README.md) | [#8225](https://github.com/TheHPXProject/hpx/pull/8225) | hpx::inplace_merge (par) | -17% |
 |  |  |  | hpx::inplace_merge (par_unseq) | -5% |
 |  | [7b3a3f0fd05e](../2026/medusa00/20261122T220537Z-7b3a3f0fd05e-b0/README.md) | [#8181](https://github.com/TheHPXProject/hpx/pull/8181) | hpx::inplace_merge (par_unseq) | -5% |
-| 5 | [3af219b1e7b3](../2026/medusa00/20261121T202714Z-3af219b1e7b3-b0/README.md) | [#8158](https://github.com/TheHPXProject/hpx/pull/8158) | hpx::inplace_merge (par) | +18% |
+|  | [3af219b1e7b3](../2026/medusa00/20261121T202714Z-3af219b1e7b3-b0/README.md) | [#8158](https://github.com/TheHPXProject/hpx/pull/8158) | hpx::inplace_merge (par) | +18% |
 |  |  |  | hpx::inplace_merge (par_unseq) | -37% |
 |  | [09263e22dae1](../2026/medusa00/20261121T202055Z-09263e22dae1-b0/README.md) | [#8151](https://github.com/TheHPXProject/hpx/pull/8151) | hpx::inplace_merge (par_unseq) | +7% |
 |  | [2ef6b6dbfb68](../2026/medusa00/20261121T201146Z-2ef6b6dbfb68-b0/README.md) | [#8182](https://github.com/TheHPXProject/hpx/pull/8182) | hpx::inplace_merge (par_unseq) | -7% |
