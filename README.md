@@ -11,6 +11,7 @@ The [heatmap](https://thehpxproject.github.io/hpx-performance/) shows all measur
 
 ## Runs
 
+- [2027](2027/README.md)
 - [2026](2026/README.md)
 
 ## Performance over time
