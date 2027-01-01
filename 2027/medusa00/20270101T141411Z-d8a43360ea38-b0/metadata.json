@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "d8a43360ea389c6371f5fd73c7a65c3bb4b6de63",
+    "parents": [
+      "99d2765791fd352a4097bbb85ee9337702893da5",
+      "02daaa1dc420da88a8512987657d6e431edbbdbb"
+    ],
+    "subject": "Merge pull request #9205 from LSUDOKO/fix-task-reduction-exceptions",
+    "author": "Hartmut Kaiser",
+    "author_date": "2027-01-01T08:14:11-06:00",
+    "committer_date": "2027-01-01T08:14:11-06:00",
+    "pull_request": 9205,
+    "first_parent_count": 15179
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2027-01-01T20:00:45Z",
+    "finished": "2027-01-01T20:31:43Z",
+    "recorded": "2027-01-01T20:31:43+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON",
+      "-DHPX_WITH_JCC_ERRATUM_MITIGATION=ON"
+    ]
+  }
+}
