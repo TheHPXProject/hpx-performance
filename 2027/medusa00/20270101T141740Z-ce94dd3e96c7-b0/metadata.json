@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "ce94dd3e96c79adf8d66e42c6649afabf8741219",
+    "parents": [
+      "d295ca6c22ac36dd57a6fcde10af4fe9ad011d8a",
+      "923514df2bd2d7054ce25d8edfcf5c73fa04c5ef"
+    ],
+    "subject": "Merge pull request #9199 from K-ballo/boost-removal/3-jacobi-matrix-market",
+    "author": "Hartmut Kaiser",
+    "author_date": "2027-01-01T08:17:40-06:00",
+    "committer_date": "2027-01-01T08:17:40-06:00",
+    "pull_request": 9199,
+    "first_parent_count": 15181
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2027-01-01T21:04:39Z",
+    "finished": "2027-01-01T21:34:59Z",
+    "recorded": "2027-01-01T21:34:59+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON",
+      "-DHPX_WITH_JCC_ERRATUM_MITIGATION=ON"
+    ]
+  }
+}
