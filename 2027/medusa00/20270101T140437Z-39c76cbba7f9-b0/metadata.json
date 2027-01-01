@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "39c76cbba7f9d2b8df0c847b11590b4126d834d1",
+    "parents": [
+      "258571a7f34a13e52282a7a10f21fb332fd6815c",
+      "5d3f3577511d7ba1e2bc2defd0f30c840cb427eb"
+    ],
+    "subject": "Merge pull request #9247 from LSUDOKO/fix-thread-join-interrupted",
+    "author": "Hartmut Kaiser",
+    "author_date": "2027-01-01T08:04:37-06:00",
+    "committer_date": "2027-01-01T08:04:37-06:00",
+    "pull_request": 9247,
+    "first_parent_count": 15173
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2027-01-01T16:39:07Z",
+    "finished": "2027-01-01T17:09:36Z",
+    "recorded": "2027-01-01T17:09:37+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON",
+      "-DHPX_WITH_JCC_ERRATUM_MITIGATION=ON"
+    ]
+  }
+}
