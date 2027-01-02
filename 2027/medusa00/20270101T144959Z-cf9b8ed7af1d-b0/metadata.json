@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "commit": {
+    "hash": "cf9b8ed7af1d2c668d8b3157f7bad05997c670c1",
+    "parents": [
+      "a756d4f003786193c0a1b3e431c83642bd0e1bb8",
+      "3972be7b61977e1e6dbbb8cb5c55348e905148b2"
+    ],
+    "subject": "Merge pull request #8917 from rdong8/fix-process-group-initializer-list",
+    "author": "Hartmut Kaiser",
+    "author_date": "2027-01-01T08:49:59-06:00",
+    "committer_date": "2027-01-01T08:49:59-06:00",
+    "pull_request": 8917,
+    "first_parent_count": 15196
+  },
+  "branch": "master",
+  "run": {
+    "node": "medusa00",
+    "started": "2027-01-02T05:48:20Z",
+    "finished": "2027-01-02T06:22:40Z",
+    "recorded": "2027-01-02T06:22:40+00:00",
+    "jenkins_build": "",
+    "jenkins_build_url": "",
+    "status": 0,
+    "failed_steps": [],
+    "benchmarks": [
+      "benchmark_inplace_merge",
+      "benchmark_is_heap",
+      "benchmark_is_heap_until",
+      "benchmark_merge",
+      "benchmark_nth_element",
+      "benchmark_nth_element_parallel",
+      "benchmark_partial_sort",
+      "benchmark_partial_sort_parallel",
+      "benchmark_remove",
+      "benchmark_remove_if",
+      "extra_data_benchmark",
+      "foreach_report",
+      "future_overhead_report",
+      "scheduler_latency_report",
+      "scheduler_throughput_report",
+      "small_vector_benchmark",
+      "stream_report",
+      "transform_reduce_scaling"
+    ]
+  },
+  "configuration": {
+    "compiler": "/opt/apps/llvm/18.1.8/bin/clang++",
+    "configure_options": [
+      "-DHPX_WITH_CXX_STANDARD=20",
+      "-DHPX_WITH_MALLOC=system",
+      "-DHPX_WITH_FETCH_ASIO=ON",
+      "-DHPX_WITH_TESTS_RUN_BENCHMARKS=ON",
+      "-DHPX_WITH_JCC_ERRATUM_MITIGATION=ON"
+    ]
+  }
+}
