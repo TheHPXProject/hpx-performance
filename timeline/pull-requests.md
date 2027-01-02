@@ -9,11 +9,9 @@ The commits after which a measurement changed for good since v2.0.0, and at leas
 | Pull request | Merged | Measurement | Change |
 | --- | --- | --- | --- |
 | [#9165](https://github.com/TheHPXProject/hpx/pull/9165) | [2026-12-30](../2026/medusa00/20261230T193759Z-374934c39ea1-b0/README.md) | hpx::nth_element, size: 1000, step: 1 (par) | -74% |
-| [#9155](https://github.com/TheHPXProject/hpx/pull/9155) | [2026-12-30](../2026/medusa00/20261230T181419Z-be89ef9b5e60-b0/README.md) | hpx::partial_sort, size: 1000, step: 1 (seq) | -5% |
 | [#8773](https://github.com/TheHPXProject/hpx/pull/8773) | [2026-12-25](../2026/medusa00/20261225T165210Z-efb55b937284-b0/README.md) | hpx::small_vector (fxn:void(), 2) | +8% |
 | [#8946](https://github.com/TheHPXProject/hpx/pull/8946) | [2026-12-24](../2026/medusa00/20261224T223734Z-d2417ba73bd3-b0/README.md) | transform_reduce_old (par) | -40% |
 |  |  | transform_reduce (par) | -40% |
-|  |  | hpx::partial_sort, size: 1000, step: 1 (seq) | -6% |
 |  |  | stream benchmark - Copy (fork_join_executor_default_fork_join_policy_allocator) | +6% |
 |  |  | stream benchmark - Copy (parallel_executor_default_parallel_policy_allocator) | -5% |
 |  |  | stream benchmark - Copy (shared_suspending_fork_join_executor_default_shared_suspending_fork_join_policy_allocator) | +5% |
@@ -27,5 +25,4 @@ The commits after which a measurement changed for good since v2.0.0, and at leas
 | [#7856](https://github.com/TheHPXProject/hpx/pull/7856) | [2026-10-31](../2026/medusa00/20261031T151324Z-1a5b15496b23-b0/README.md) | scheduler latency - sparse (post) | -61% |
 |  |  | scheduler latency - batch (parallel_executor) | -35% |
 |  |  | Stream benchmark - Add (parallel_executor_default_parallel_policy_allocator) | +13% |
-| [#7926](https://github.com/TheHPXProject/hpx/pull/7926) | [2026-10-31](../2026/medusa00/20261031T113857Z-4b2db341e39e-b0/README.md) | hpx::partial_sort, size: 1000, step: 1 (seq) | +5% |
 | [#7872](https://github.com/TheHPXProject/hpx/pull/7872) | [2026-10-27](../2026/medusa00/20261027T113128Z-d6cd9372b23e-b0/README.md) | future overhead - create_thread_hierarchical - latch (no-executor) | -7% |
